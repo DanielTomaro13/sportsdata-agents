@@ -43,7 +43,9 @@ def test_catalogue_covers_marketmover_books() -> None:
     assert sportsbet["place"] is True
     pointsbet = next(r for r in catalogue() if r["book"] == "pointsbet")
     assert pointsbet["sgm_quote"] is True
-    assert pointsbet["place"] is False
+    assert pointsbet["place"] is True
+    betfair = next(r for r in catalogue() if r["book"] == "betfair")
+    assert betfair["lay"] is True
 
 
 @pytest.mark.asyncio

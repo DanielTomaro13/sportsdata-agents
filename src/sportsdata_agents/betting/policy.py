@@ -109,7 +109,10 @@ class BettingPolicy:
     VERIFIED_BOOKS: ClassVar[frozenset[str]] = frozenset({"sportsbet", "tab"})
 
     #: Every book the betting plane knows how to place at.
-    KNOWN_BOOKS: ClassVar[frozenset[str]] = frozenset({"sportsbet", "tab", "entain", "unibet"})
+    KNOWN_BOOKS: ClassVar[frozenset[str]] = frozenset({
+        "sportsbet", "tab", "entain", "unibet",
+        "pointsbet", "betr", "dabble", "betfair", "palmerbet", "picklebet",
+    })
 
     #: The global default, applied to any book without its own entry.
     mode: Mode = "paper"

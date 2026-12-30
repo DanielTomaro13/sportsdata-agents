@@ -279,8 +279,7 @@ money record.
 supervised minimum-stake placement each on Unibet and Entain is what moves them into
 `VERIFIED_BOOKS`.
 
-Books MarketMover supports that this plane cannot yet place at (PointsBet, BetR, Dabble,
-Betfair, Palmerbet, Picklebet) are quoted or read when sportsdata-mcp exposes the tool,
-and otherwise return a structured "tool not available yet" rather than guessing. The
-gateway tries the expected MCP names so the parallel sportsdata-mcp PR can land without
-a rewrite here.
+Placement, lay, cash-out and cancel go through `betting.transport.dispatch`: try the
+MCP tool names first; if they are absent, a local adapter may run when the matching
+session token is in the environment. Missing MCP tool and missing token fails closed.
+Login, Kasada, Turnstile and captcha are not implemented here.

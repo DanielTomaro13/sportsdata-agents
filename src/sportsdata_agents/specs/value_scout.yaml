@@ -32,7 +32,7 @@ agent:
   tools:
     mcp_capabilities: [sport.prices]
     native: [value_finder, list_models, query_line_movement, find_fixture, best_prices,
-             create_watch, list_watches, delete_watch, list_alerts]
+             market_fair_signal, create_watch, list_watches, delete_watch, list_alerts]
   skills: [reading_line_movement, quant_concepts]
   context:
     retrieval: jit

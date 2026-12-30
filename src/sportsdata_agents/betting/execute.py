@@ -49,6 +49,12 @@ PLACE_TOOL = {
     "tab": "tab_place_bet",
     "entain": "entain_place_bet",
     "unibet": "unibet_place_bet",
+    "pointsbet": "pointsbet_place_bet",
+    "betr": "betr_place_bet",
+    "dabble": "dabble_place_bet",
+    "betfair": "betfair_place_orders",
+    "palmerbet": "palmerbet_place_bet",
+    "picklebet": "picklebet_place_bet",
 }
 
 #: NOT validate_coupon for Unibet. Kambi's validate answers {status, validSession,
@@ -72,6 +78,8 @@ REPRICE_TOOL = {
     "tab": "tab_price_slip",
     "entain": "entain_sgm_price",
     "unibet": "unibet_sgm_price",
+    "pointsbet": "pointsbet_sgm_price",
+    "betr": "betr_sgm_price",
 }
 
 
@@ -273,5 +281,37 @@ def _verdict_of(book: str, answer: Any) -> tuple[bool, str, dict]:
     if book == "tab":
         status = str(body.get("status", "")).lower()
         return status in ("ok", "accepted"), f"tab status={status or 'missing'}", body
+
+    if book == "pointsbet":
+        status = str(body.get("status", "")).lower()
+        receipt = body.get("receiptId") or body.get("globalBetId")
+        ok = status in {"accepted", "stake_reduced"} or bool(receipt)
+        return ok, f"pointsbet status={status or 'missing'}", body
+
+    if book == "betr":
+        slips = body.get("SingleBets") or body.get("singleBets") or []
+        if slips and slips[0].get("BetId"):
+            return True, f"betr BetId={slips[0].get('BetId')}", body
+        return False, "betr returned no BetId", body
+
+    if book == "dabble":
+        bets = body.get("bets") or []
+        if bets and str(bets[0].get("code", "")).upper() == "ACCEPTED":
+            return True, "dabble accepted", body
+        return False, f"dabble status={body.get('code') or body.get('status')}", body
+
+    if book == "palmerbet":
+        tx = (body.get("transactions") or [{}])[0]
+        bet_id = tx.get("id")
+        return bool(bet_id), f"palmerbet id={bet_id or 'missing'} — confirm by reading the bet", body
+
+    if book == "picklebet":
+        mid = body.get("messageId")
+        return bool(mid), f"picklebet messageId={mid or 'missing'} — confirm via entries", body
+
+    if book == "betfair":
+        result = body.get("result") or body
+        status = str(result.get("status", "")).upper()
+        return status == "SUCCESS", f"betfair status={status or 'missing'}", body
 
     return False, f"no verdict rule for {book}", body

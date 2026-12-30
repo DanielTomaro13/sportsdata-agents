@@ -16,7 +16,8 @@ pytestmark = pytest.mark.unit
 
 def test_betting_tools_are_registered() -> None:
     for name in ("book_capabilities", "sgm_quote", "sgm_request", "bet_propose",
-                 "account_balance", "open_bets", "bet_status", "market_fair_signal"):
+                 "account_balance", "open_bets", "bet_status", "market_fair_signal",
+                 "lay_propose", "cashout_propose", "cashout_quote", "cancel_propose"):
         assert name in NATIVE_TOOLS
 
 

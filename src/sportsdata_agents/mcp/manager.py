@@ -101,7 +101,9 @@ def _check_mcp_version(init_result: Any) -> None:
 # immediately BEFORE placing. Lumping reads in with writes is what made the old filter
 # cost real functionality.
 MONEY_PATTERN = re.compile(
-    r"(place_bet|placebet|deposit|withdraw|_wager|payout_request|wallet_transfer)",
+    r"(place_bet|placebet|place_orders|lay_bet|cashout_bet|cashout_execute|"
+    r"cancel_orders|cancel_bet|replace_orders|modify_bet|deposit|withdraw|"
+    r"_wager|payout_request|wallet_transfer)",
     re.IGNORECASE,
 )
 
@@ -111,6 +113,7 @@ MONEY_PATTERN = re.compile(
 MONEY_EXCEPTIONS = frozenset({
     "fpl_transfers",         # MCP: FPL squad transfers (in-game currency only)
     "fpl_propose_transfer",  # native: the policy-gated wrapper around it
+    "betfair_cashout",       # read-only cash-out availability, not an execution
 })
 
 

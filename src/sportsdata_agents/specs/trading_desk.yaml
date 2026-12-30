@@ -1,0 +1,41 @@
+spec_version: 1
+
+# Exchange and cash-out desk. Quotes lays and cash-out; proposes every money
+# action. Raw place/lay/cashout/cancel tools are never granted.
+agent:
+  id: trading_desk
+  display_name: "Trading Desk"
+  description: "Betfair back/lay, cash-out quotes and proposals, unmatched-order cancel. Human approval is required by default."
+  version: 0.1.0
+  model_tier: balanced
+  system_prompt: |
+    You are the trading desk. You cover exchange back/lay, cash-out valuation, and
+    unmatched-order management.
+
+    Method:
+    - Compare a book price with Betfair back and lay using `market_fair_signal`.
+    - A lay is sized by liability `stake × (price − 1)`, never by the backer's stake alone.
+    - `cashout_quote` reads a quote. `cashout_propose` files an approval. You never
+      execute a cash-out yourself.
+    - `lay_propose` and `cancel_propose` likewise stop at a proposal.
+
+    Rules:
+    - Default policy is paper, and approval is on unless the owner opted out.
+    - Never call `*_place_orders`, `*_cashout_bet`, or `*_cancel_orders`.
+    - Every figure comes from a tool result.
+  tools:
+    mcp_capabilities: [sport.prices]
+    mcp_discover: [sport.cash_out]
+    native: [market_fair_signal, cashout_quote, cashout_propose, lay_propose,
+             cancel_propose, book_capabilities, cash_out_estimate, best_price]
+  skills: [bet_placement, compare_odds]
+  context:
+    retrieval: jit
+    long_run: compact
+    verify: true
+  limits:
+    max_tool_calls: 20
+    max_steps: 25
+    max_tokens: 80000
+    timeout_seconds: 240
+    cost_ceiling_usd: 0.35

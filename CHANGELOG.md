@@ -3,6 +3,19 @@
 ## Unreleased
 
 ### Added
+- Placement at PointsBet, BetR, Dabble, Betfair, Palmerbet and Picklebet through
+  the gateway: MCP tool first, local adapter second when a session token is in
+  the environment.
+- Betfair LAY, unmatched-order cancel/replace, and cash-out execution where the
+  book exposes it. Cash-out quotes stay reads.
+- `trading_desk` agent and native tools `lay_propose`, `cashout_quote`,
+  `cashout_propose`, `cancel_propose`.
+- Value scout and arb hunter now carry `market_fair_signal` (book vs exchange
+  back/lay).
+
+### Safety
+- Lay, cash-out execution, cancel and modify use the same default-on approval
+  lock as placement.
 - Default-on human approval before any real-money bet (`require_bet_approval`,
   `SPORTSDATA_REQUIRE_BET_APPROVAL`). Opt-out is explicit. Paper mode and stake caps
   still apply.

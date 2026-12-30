@@ -29,6 +29,7 @@ design — every tool schema rides every call).
 | **bet_notifier** | fast | Formats a recommendation for delivery (selection, book, price, sizing, reasoning, sources). |
 | **sgm_desk** | balanced | Builds and prices same-game multis/multis from each book's own pricer; proposes, never places. |
 | **bet_desk** | balanced | Requests a fresh price, proposes a bet for approval, reads balance / open bets / status. |
+| **trading_desk** | balanced | Betfair back/lay, cash-out quotes and proposals, unmatched-order cancel. Approval required by default. |
 | **news_scout** | fast | Pre-game intel from X + league news: injuries, team news, weather — confirmed vs chatter. |
 | **market_steward** | fast | Maintains the canonical market dictionary (as data); safe aliases applied, ambiguous reported. |
 | **concierge** | fast | Plain-language explainer of the team's findings. |
@@ -37,9 +38,9 @@ design — every tool schema rides every call).
 | **slack_manager** | fast | Slack workspace housekeeping (add-on). |
 
 **Placement invariant:** no product agent is granted a raw `*_place_bet` tool, and the
-harness refuses those calls. `sgm_desk` and `bet_desk` quote, request a price, and
-`bet_propose`. The policy defaults to `paper`, and real-money placement requires human
-approval unless the owner opts out. Sizing tools compute a *fraction* (`kelly_fraction`);
+harness refuses those calls. `sgm_desk`, `bet_desk` and `trading_desk` quote and
+propose. The policy defaults to `paper`, and every money-moving action (place, lay,
+cash-out, cancel/modify) requires human approval unless the owner opts out. Sizing tools compute a *fraction* (`kelly_fraction`);
 the policy turns that into a stake.
 
 ### The growth loop (the generalist)

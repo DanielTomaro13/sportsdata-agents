@@ -23,6 +23,8 @@ from sportsdata_agents.betting.books import (
     read_open_bets,
     request_price,
 )
+from sportsdata_agents.betting.money_actions import propose_or_run
+from sportsdata_agents.betting.transport import dispatch
 from sportsdata_agents.quant.market_signal import signal as market_signal
 
 
@@ -122,7 +124,10 @@ async def sgm_request_tool(args: dict[str, Any]) -> Any:
 
 async def account_balance_tool(args: dict[str, Any]) -> Any:
     book = str(args["book"])
-    result = await read_balance(_caller(_groups_for(book, account=True)), book)
+    result = await dispatch(book, "balance", mcp=_caller(_groups_for(book, account=True)))
+    if not result.ok:
+        fallback = await read_balance(_caller(_groups_for(book, account=True)), book)
+        result = fallback if fallback.ok else result
     return {"book": book, "ok": result.ok, "tool": result.tool,
             "balance": result.payload, "reason": result.reason, "tried": result.tried}
 
@@ -227,6 +232,46 @@ async def bet_propose_tool(args: dict[str, Any]) -> Any:
             "`agents bet place`. Default policy is paper; default approval lock is on."
         ),
     }
+
+
+async def _money_tool(action: str, args: dict[str, Any], *, book: str) -> Any:
+    from sportsdata_agents.betting.approvals import Store
+    from sportsdata_agents.betting.ledger import Ledger
+    from sportsdata_agents.betting.policy import BettingPolicy, load_policy
+    from sportsdata_agents.paths import bet_ledger_path, bet_policy_path, bet_proposals_path
+
+    path = bet_policy_path()
+    policy = load_policy(path) if path.exists() else BettingPolicy()
+    return await propose_or_run(
+        action=action,
+        book=book,
+        selections=list(args.get("selections") or args.get("legs") or []),
+        odds=float(args.get("odds") or 1.01),
+        stake=float(args.get("stake") or 0.0),
+        payload=dict(args.get("payload") or {}),
+        policy=policy,
+        ledger=Ledger(bet_ledger_path()),
+        store=Store.load(bet_proposals_path()),
+    )
+
+
+async def lay_propose_tool(args: dict[str, Any]) -> Any:
+    return await _money_tool("lay", args, book="betfair")
+
+
+async def cashout_propose_tool(args: dict[str, Any]) -> Any:
+    return await _money_tool("cashout", args, book=str(args["book"]))
+
+
+async def cashout_quote_tool(args: dict[str, Any]) -> Any:
+    book = str(args["book"])
+    result = await dispatch(book, "cashout_quote", payload=dict(args.get("payload") or {}))
+    return {"book": book, "ok": result.ok, "tool": result.tool,
+            "quote": result.payload, "reason": result.reason, "note": "Quote only. Nothing was cashed out."}
+
+
+async def cancel_propose_tool(args: dict[str, Any]) -> Any:
+    return await _money_tool("cancel", args, book="betfair")
 
 
 BETTING_TOOLS: dict[str, ToolDef] = {
@@ -339,5 +384,56 @@ BETTING_TOOLS: dict[str, ToolDef] = {
             "required": ["book", "legs", "odds", "edge"],
         },
         execute=bet_propose_tool,
+    ),
+    "lay_propose": ToolDef(
+        name="lay_propose",
+        description="Propose a Betfair LAY. Shows liability. Never sends without approval by default.",
+        parameters={
+            "type": "object",
+            "properties": {
+                "odds": {"type": "number"},
+                "stake": {"type": "number"},
+                "selections": {"type": "array"},
+                "payload": {"type": "object"},
+            },
+            "required": ["odds", "stake", "selections"],
+        },
+        execute=lay_propose_tool,
+    ),
+    "cashout_propose": ToolDef(
+        name="cashout_propose",
+        description="Propose cashing out an open bet. Quote first; execution needs approval by default.",
+        parameters={
+            "type": "object",
+            "properties": {
+                "book": {"type": "string"},
+                "stake": {"type": "number"},
+                "odds": {"type": "number"},
+                "selections": {"type": "array"},
+                "payload": {"type": "object"},
+            },
+            "required": ["book", "payload"],
+        },
+        execute=cashout_propose_tool,
+    ),
+    "cashout_quote": ToolDef(
+        name="cashout_quote",
+        description="Read a cash-out quote. Does not cash out.",
+        parameters={
+            "type": "object",
+            "properties": {"book": {"type": "string"}, "payload": {"type": "object"}},
+            "required": ["book"],
+        },
+        execute=cashout_quote_tool,
+    ),
+    "cancel_propose": ToolDef(
+        name="cancel_propose",
+        description="Propose cancelling unmatched exchange orders. Needs approval by default.",
+        parameters={
+            "type": "object",
+            "properties": {"payload": {"type": "object"}, "selections": {"type": "array"}},
+            "required": ["payload"],
+        },
+        execute=cancel_propose_tool,
     ),
 }

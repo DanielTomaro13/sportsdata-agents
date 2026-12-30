@@ -28,7 +28,10 @@ so a workspace without it is a pure analytics tool (bigger market, lower complia
 > ### It can place bets. It does not, until you say so.
 > Until 27 August 2026 this claimed no agent could ever stake money, because money-verb
 > tools were banned by name. That ban is gone, and the platform can now place at
-> **Sportsbet, TAB, Ladbrokes/Neds and Unibet**.
+> **Sportsbet, TAB, Ladbrokes/Neds, Unibet, PointsBet, BetR, Dabble, Betfair
+> (back and lay), Palmerbet and Picklebet**, and can cash out or cancel where the
+> book supports it. MCP tools are used when present; otherwise a local adapter
+> runs only if you supply a session token in the environment.
 >
 > What guards it now is a policy the code checks before a request is built — not a
 > sentence in a prompt. It **defaults to `paper`**: the full pipeline runs, every
@@ -64,7 +67,7 @@ pros and cons of every choice.
 
 ## What's built (P0–P4 complete — a downloadable desktop app)
 
-**The agent team** (34 specs in `src/sportsdata_agents/specs/` — 27 product, 7 ops): an orchestrator that
+**The agent team** (35 specs in `src/sportsdata_agents/specs/` — 28 product, 7 ops): an orchestrator that
 routes and delegates; odds/stats specialists over the live data plane; a **racing
 analyst** (racecards, results, cross-book win/place) and a **prediction-market
 analyst** (Kalshi/Polymarket + the exchange-vs-book edge); a modelling agent
@@ -72,7 +75,8 @@ analyst** (Kalshi/Polymarket + the exchange-vs-book edge); a modelling agent
 XGBoost skills); a value scout (vig removal, +EV detection, cross-book best price); a
 backtester (entry-at-prediction-time discipline, CLV vs close); bankroll manager, bet
 tracker and bet notifier; an **SGM desk** (book-quoted same-game multis and multis) and
-a **bet desk** (price request, proposal, balance/open-bet/status reads); a market
+a **bet desk** (price request, proposal, balance/open-bet/status reads); a
+**trading desk** (Betfair lay, cash-out quote/propose, cancel unmatched); a market
 steward that maintains the market dictionary as data; an **arb hunter** (deterministic
 cross-book arbitrage incl. exchange-vs-book); a news scout over X/official feeds; a
 fantasy advisor; Slack manager; data-analysis agent (sandboxed `run_python`); a

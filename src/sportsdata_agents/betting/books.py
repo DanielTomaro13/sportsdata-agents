@@ -48,9 +48,13 @@ class BookCapability:
     open_bets: tuple[str, ...] = ()
     validate: tuple[str, ...] = ()
     cashout: tuple[str, ...] = ()
+    cancel: tuple[str, ...] = ()
+    modify: tuple[str, ...] = ()
     notes: str = ""
-    #: Placement adapter exists in betting.adapters / execute.PLACE_TOOL.
+    #: Placement adapter exists in betting.adapters / execute.PLACE_TOOL / local_books.
     can_place_here: bool = False
+    can_lay: bool = False
+    can_cashout: bool = False
 
 
 BOOKS: dict[str, BookCapability] = {
@@ -106,7 +110,10 @@ BOOKS: dict[str, BookCapability] = {
         history=("pointsbet_bet_history",),
         open_bets=("pointsbet_open_bets", "pointsbet_bet_history"),
         balance=("pointsbet_balance",),
-        notes="SGM quoting is live. Placement waits on sportsdata-mcp pointsbet_place_bet.",
+        cashout=("pointsbet_cashout_bet", "pointsbet_cashout"),
+        can_place_here=True,
+        can_cashout=True,
+        notes="SGM quoting is live. Placement and cash-out use MCP when present, else a local session token.",
     ),
     "betr": BookCapability(
         book="betr", display="BetR",
@@ -115,7 +122,10 @@ BOOKS: dict[str, BookCapability] = {
         history=("betr_bet_history",),
         open_bets=("betr_open_bets", "betr_bet_history"),
         balance=("betr_balance",),
-        notes="SGM quoting is live. Placement waits on sportsdata-mcp betr_place_bet.",
+        cashout=("betr_cashout_bet", "betr_cashout"),
+        can_place_here=True,
+        can_cashout=True,
+        notes="SGM quoting is live. Placement and cash-out use MCP when present, else a local session token.",
     ),
     "dabble": BookCapability(
         book="dabble", display="Dabble",
@@ -124,7 +134,8 @@ BOOKS: dict[str, BookCapability] = {
         history=("dabble_bet_history",),
         open_bets=("dabble_open_bets",),
         balance=("dabble_balance",),
-        notes="Prices via dabble fixture tools today. SGM/place tools land with the MCP PR.",
+        can_place_here=True,
+        notes="Placement uses MCP when present, else DABBLE_ACCESS_TOKEN against the public API.",
     ),
     "betfair": BookCapability(
         book="betfair", display="Betfair",
@@ -133,8 +144,12 @@ BOOKS: dict[str, BookCapability] = {
         open_bets=("betfair_current_orders", "betfair_open_bets"),
         balance=("betfair_balance", "betfair_account_funds"),
         cashout=("betfair_cashout",),
-        notes="Exchange back/lay. Cash-out is a modifying action and needs approval. "
-              "MarketMover itself does not cash out; this plane only quotes it.",
+        cancel=("betfair_cancel_orders",),
+        modify=("betfair_replace_orders", "betfair_update_orders"),
+        can_place_here=True,
+        can_lay=True,
+        notes="Exchange BACK and LAY via placeOrders. Cancel/replace unmatched orders. "
+              "betfair_cashout is a read of availability; executing a cash-out still needs approval.",
     ),
     "palmerbet": BookCapability(
         book="palmerbet", display="Palmerbet",
@@ -142,7 +157,10 @@ BOOKS: dict[str, BookCapability] = {
         place=("palmerbet_place_bet",),
         history=("palmerbet_bet_history",),
         balance=("palmerbet_balance",),
-        notes="Supported in MarketMover. MCP tools expected from the parallel sportsdata-mcp PR.",
+        cashout=("palmerbet_cashout_bet",),
+        can_place_here=True,
+        can_cashout=True,
+        notes="Placement/cash-out use MCP when present, else PALMERBET_ACCESS_TOKEN. Captcha is not bypassed.",
     ),
     "picklebet": BookCapability(
         book="picklebet", display="Picklebet",
@@ -150,7 +168,8 @@ BOOKS: dict[str, BookCapability] = {
         place=("picklebet_place_bet",),
         history=("picklebet_bet_history",),
         balance=("picklebet_balance",),
-        notes="Supported in MarketMover. MCP tools expected from the parallel sportsdata-mcp PR.",
+        can_place_here=True,
+        notes="Placement uses MCP when present, else PICKLEBET_ACCESS_TOKEN. Login stays on the book's page.",
     ),
 }
 
@@ -179,6 +198,9 @@ def catalogue() -> list[dict[str, Any]]:
             "balance_tools": list(cap.balance),
             "history_tools": list(cap.history or cap.open_bets),
             "cashout_quote": bool(cap.cashout),
+            "lay": cap.can_lay,
+            "cashout_execute": cap.can_cashout,
+            "cancel": bool(cap.cancel),
             "notes": cap.notes,
         })
     return rows

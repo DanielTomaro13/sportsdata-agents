@@ -39,7 +39,7 @@ agent:
       equalised split, not a recommendation.
   tools:
     mcp_capabilities: [sport.prices]
-    native: [find_arbs, find_fixture, best_prices,
+    native: [find_arbs, find_fixture, best_prices, market_fair_signal,
              create_watch, list_watches, delete_watch, list_alerts]
   skills: [quant_concepts]
   context:

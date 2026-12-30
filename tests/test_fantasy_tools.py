@@ -85,7 +85,7 @@ def test_fpl_transfers_are_not_classified_as_real_money():
     because loosening the regex instead would silently reclassify real money verbs."""
     from sportsdata_agents.mcp.manager import MONEY_EXCEPTIONS, moves_money
 
-    assert {"fpl_transfers", "fpl_propose_transfer"} == MONEY_EXCEPTIONS
+    assert {"fpl_transfers", "fpl_propose_transfer", "betfair_cashout"} == MONEY_EXCEPTIONS
     assert not moves_money("fpl_transfers")
     assert not moves_money("fpl_propose_transfer")
     for name in ("sportsbet_place_bet", "wallet_transfer", "deposit_funds", "account_withdraw"):

@@ -141,6 +141,33 @@ def read_unibet_price(quote: Any) -> float:
     raise PriceUnreadable(f"no usable selectedOdds in unibet_sgm_price response: {sorted(quote)[:6]}")
 
 
+def read_generic_price(quote: Any) -> float:
+    """A decimal price from a local-adapter or newly shipped MCP quote.
+
+    Fail closed: if none of the known keys hold a number above 1, refuse rather
+    than guess. Book-specific readers above stay the authority for the original four.
+    """
+    if isinstance(quote, int | float) and quote > 1.0:
+        return float(quote)
+    if not isinstance(quote, dict):
+        raise PriceUnreadable(f"no usable price in {type(quote).__name__}")
+    for key in ("price", "odds", "decimal", "acceptedPrice", "currentPrice"):
+        value = quote.get(key)
+        if isinstance(value, int | float) and value > 1.0:
+            return float(value)
+        if isinstance(value, str):
+            try:
+                parsed = float(value)
+            except ValueError:
+                continue
+            if parsed > 1.0:
+                return parsed
+    result = quote.get("result")
+    if isinstance(result, dict):
+        return read_generic_price(result)
+    raise PriceUnreadable(f"no usable price in keys {sorted(quote)[:8]}")
+
+
 #: Which reader belongs to which book. The executor refuses to place without one rather
 #: than sending a bet at a price nobody read.
 READERS = {
@@ -148,6 +175,12 @@ READERS = {
     "tab": read_tab_price,
     "entain": read_entain_price,
     "unibet": read_unibet_price,
+    "pointsbet": read_generic_price,
+    "betr": read_generic_price,
+    "dabble": read_generic_price,
+    "betfair": read_generic_price,
+    "palmerbet": read_generic_price,
+    "picklebet": read_generic_price,
 }
 
 
@@ -217,6 +250,12 @@ REPRICE_GROUPS = {
     "tab": ["tab.account"],
     "entain": ["entain.rest"],
     "unibet": ["unibet.sport"],
+    "pointsbet": ["pointsbet.sports"],
+    "betr": ["betr.sport"],
+    "dabble": ["dabble.sport"],
+    "betfair": ["betfair.exchange"],
+    "palmerbet": ["palmerbet.racing"],
+    "picklebet": ["picklebet.racing"],
 }
 
 

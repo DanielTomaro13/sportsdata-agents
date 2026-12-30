@@ -30,7 +30,8 @@ agent:
   tools:
     mcp_capabilities: [sport.prices]
     native: [book_capabilities, sgm_quote, sgm_request, bet_propose, account_balance,
-             open_bets, bet_status, market_fair_signal, best_price]
+             open_bets, bet_status, market_fair_signal, best_price, lay_propose,
+             cashout_quote, cashout_propose]
   skills: [bet_placement, sgm_building, compare_odds]
   context:
     retrieval: jit
