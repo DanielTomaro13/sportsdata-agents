@@ -163,9 +163,9 @@ async def signal_bench(
             if opening is not None:
                 pairs["steam_60m"].append(
                     ((closing - opening) / opening * 100.0, residual))
-            prob = engine_prob.get((event_id, str(number)))
-            if prob is not None and 0.0 < prob < 1.0:
-                pairs["engine_gap"].append((prob * closing - 1.0, residual))
+            engine_p = engine_prob.get((event_id, str(number)))
+            if engine_p is not None and 0.0 < engine_p < 1.0:
+                pairs["engine_gap"].append((engine_p * float(closing) - 1.0, residual))
         if race_counted:
             races_used += 1
 

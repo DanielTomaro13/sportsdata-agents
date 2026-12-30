@@ -2519,12 +2519,20 @@ def bet_policy_show() -> None:
     typer.echo(f"policy: {path}{'' if path.exists() else '  (defaults — not yet saved)'}")
     for key, value in sorted(asdict(policy).items()):
         typer.echo(f"  {key:24} {value}")
+    from sportsdata_agents.betting.approval import ENV_NAME
+    from sportsdata_agents.betting.approval import required as approval_required
+
     placing = [b for b in sorted(policy.KNOWN_BOOKS) if policy.mode_for(b) in ("auto",)]
     unverified = [b for b in placing if b not in policy.VERIFIED_BOOKS]
+    locked = approval_required(policy)
+    typer.echo(f"\nHuman approval before real-money bets: {'ON' if locked else 'OFF'} "
+               f"({ENV_NAME} / require_bet_approval; default on)")
     if not placing:
-        typer.echo("\nNo book is set to place. Nothing here can move money.")
+        typer.echo("No book is set to place. Nothing here can move money.")
+    elif locked:
+        typer.echo(f"Books in auto ({', '.join(placing)}) will still ASK until approval is opted out.")
     else:
-        typer.echo(f"\nWould place unattended at: {', '.join(placing)}")
+        typer.echo(f"Would place unattended at: {', '.join(placing)}")
         if unverified and not policy.allow_unverified_auto:
             typer.echo(f"  ...except {', '.join(unverified)}, which will ASK "
                        f"(placement path never round-tripped; set allow_unverified_auto to change)")
@@ -2702,8 +2710,12 @@ def bet_place() -> None:
             typer.echo("nothing approved and still live.")
             return
 
-        groups = sorted({f"{p.book}.write" for p in approved}
-                        | {f"{p.book}.sport" for p in approved})
+        from sportsdata_agents.betting.live import REPRICE_GROUPS
+
+        groups = sorted(
+            {f"{p.book}.write" for p in approved}
+            | {g for p in approved for g in REPRICE_GROUPS.get(p.book, [])}
+        )
         typer.echo(f"placing {len(approved)} bet(s); scope: {groups}")
 
         async with MCPManager(groups=groups) as mcp:
@@ -2720,6 +2732,24 @@ def bet_place() -> None:
             typer.echo(f"  {o.status:9} ${o.stake:.2f} @ {o.price:.2f}  {o.reason}")
 
     asyncio.run(go())
+
+
+@bet_app.command("books")
+def bet_books() -> None:
+    """Which books can be quoted, placed, or read, and which MCP tools are expected."""
+    from sportsdata_agents.betting.books import catalogue
+
+    for row in catalogue():
+        flags = []
+        if row["sgm_quote"]:
+            flags.append("sgm")
+        if row["place"]:
+            flags.append("place")
+        if row["history_tools"]:
+            flags.append("history")
+        typer.echo(f"  {row['book']:12} {row['display']:16} {', '.join(flags) or 'quotes pending MCP'}")
+        if row["notes"]:
+            typer.echo(f"               {row['notes']}")
 
 
 @bet_app.command("ledger")

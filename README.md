@@ -34,8 +34,13 @@ so a workspace without it is a pure analytics tool (bigger market, lower complia
 > sentence in a prompt. It **defaults to `paper`**: the full pipeline runs, every
 > decision is recorded, and nothing reaches a bookmaker. Moving a book to `ask` or
 > `auto` is a deliberate, per-book act, under a minimum edge, a per-bet ceiling and a
-> daily cap you set. Approvals expire in minutes, and an approved bet is re-priced
-> before it goes — a price that has moved is not the price you agreed to.
+> daily cap you set. **On top of that, every real-money placement pauses for explicit
+> human approval by default** (`require_bet_approval` / `SPORTSDATA_REQUIRE_BET_APPROVAL`,
+> default on). The confirmation names the book, the selections, the odds, the stake and
+> the potential return. Opt out only with `SPORTSDATA_REQUIRE_BET_APPROVAL=false` or
+> `agents bet set require_bet_approval=false`. Approvals expire in minutes, and an
+> approved bet is re-priced before it goes — a price that has moved is not the price
+> you agreed to.
 >
 > **Only Sportsbet and TAB have been driven end to end against a real account.** Unibet
 > and Ladbrokes/Neds have their request shape captured from browser placements, so
@@ -59,20 +64,21 @@ pros and cons of every choice.
 
 ## What's built (P0–P4 complete — a downloadable desktop app)
 
-**The agent team** (32 specs in `src/sportsdata_agents/specs/` — 25 product, 7 ops): an orchestrator that
+**The agent team** (34 specs in `src/sportsdata_agents/specs/` — 27 product, 7 ops): an orchestrator that
 routes and delegates; odds/stats specialists over the live data plane; a **racing
 analyst** (racecards, results, cross-book win/place) and a **prediction-market
 analyst** (Kalshi/Polymarket + the exchange-vs-book edge); a modelling agent
 (general model development — features, calibration, Brier/log-loss, logistic regression,
 XGBoost skills); a value scout (vig removal, +EV detection, cross-book best price); a
 backtester (entry-at-prediction-time discipline, CLV vs close); bankroll manager, bet
-tracker and bet notifier (advisory only); a market steward that maintains the market
-dictionary as data; an **arb hunter** (deterministic cross-book arbitrage incl.
-exchange-vs-book); a news scout over X/official feeds; a fantasy advisor; Slack manager;
-data-analysis agent (sandboxed `run_python`); a **generalist** catch-all that *grows the
-platform* (writes reusable skills, builds new agents as it learns your needs); concierge
-— plus seven ops agents (health, improver, reviewer, evals, triage, site manager,
-docs keeper) on the separate operations plane.
+tracker and bet notifier; an **SGM desk** (book-quoted same-game multis and multis) and
+a **bet desk** (price request, proposal, balance/open-bet/status reads); a market
+steward that maintains the market dictionary as data; an **arb hunter** (deterministic
+cross-book arbitrage incl. exchange-vs-book); a news scout over X/official feeds; a
+fantasy advisor; Slack manager; data-analysis agent (sandboxed `run_python`); a
+**generalist** catch-all that *grows the platform* (writes reusable skills, builds new
+agents as it learns your needs); concierge — plus seven ops agents (health, improver,
+reviewer, evals, triage, site manager, docs keeper) on the separate operations plane.
 Every answer is **grounded** (numbers must come from tool results — a deterministic
 verifier checks), **sourced** (provenance per tool call), **budgeted** (one cost ceiling
 per team run) and **audited** (runs/tool-calls/costs land in the DB when configured).

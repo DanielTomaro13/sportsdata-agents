@@ -293,11 +293,11 @@ async def collect_fixture_boards(
                 names[(provider, external_id)] = str(event_name or "")
 
     grouped: dict[tuple[uuid.UUID, str], list[dict[str, Any]]] = {}
-    for (provider, book, external_id, selection), (market, odds, matched, seen, lay) in latest.items():
+    for (provider, book, external_id, selection), (market, odds_f, matched, seen, lay) in latest.items():
         fixture_id = pair_to_fixture[(provider, external_id)]
         grouped.setdefault((fixture_id, market), []).append({
             "provider": provider, "book": book, "selection": selection,
-            "odds": odds, "matched": matched, "seen": seen, "lay": lay,
+            "odds": odds_f, "matched": matched, "seen": seen, "lay": lay,
             "event_name": names.get((provider, external_id), ""),
         })
     return fixtures, grouped
@@ -710,9 +710,9 @@ async def arb_margin_now(
         ).all()
         for book, selection, odds, event_name in snap_rows:  # last write wins
             latest[(m.provider, book, selection)] = (float(odds), str(event_name or ""))
-    for (provider, book, selection), (odds, event_name) in latest.items():
+    for (provider, book, selection), (odds_f, event_name) in latest.items():
         rows.append({"provider": provider, "book": book, "selection": selection,
-                     "odds": odds, "event_name": event_name})
+                     "odds": odds_f, "event_name": event_name})
     # threshold below any real margin: we want the CURRENT margin even when the
     # board has decayed negative
     for arb in arbs_for_fixture(fixture.name, market, rows, threshold_pct=-1000.0):

@@ -99,7 +99,8 @@ class BetProposal:
             f"{self.summary}\n"
             f"{legs}\n"
             f"${self.stake:.2f} at {self.odds:.2f} "
-            f"({self.edge:+.2%} {self.edge_basis})\n"
+            f"(potential return ${self.stake * self.odds:.2f}; "
+            f"{self.edge:+.2%} {self.edge_basis})\n"
             f"{self.reason}\n"
             f"Expires in {mins:.0f} min — approve: agents bet approve {self.id[:8]}"
         )

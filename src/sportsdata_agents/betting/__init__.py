@@ -20,8 +20,10 @@ prices it reasoned over were fetched from a page a bookmaker controls.
 """
 
 from .adapters import AdapterError, payload_for
+from .approval import required as approval_required
 from .approvals import BetProposal, Store, new_proposal
 from .approvals import State as ProposalState
+from .books import catalogue as book_catalogue
 from .drift import DriftResult
 from .drift import check as check_drift
 from .execute import Intent, Outcome, run_intent
@@ -46,6 +48,8 @@ __all__ = [
     "ScanResult",
     "Store",
     "Verdict",
+    "approval_required",
+    "book_catalogue",
     "candidates_from_comparison",
     "check_drift",
     "consensus_of",

@@ -181,6 +181,11 @@ class BettingPolicy:
     #: browser placements, so the REQUEST is known good and the stored CREDENTIAL is not.
     allow_unverified_auto: bool = False
 
+    #: Pause for an explicit human yes before any real-money placement, even in `auto`.
+    #: ON by default. Layers on top of paper mode and the stake caps; it does not
+    #: replace them. Opt out with this flag or `SPORTSDATA_REQUIRE_BET_APPROVAL=false`.
+    require_bet_approval: bool = True
+
     notes: list[str] = field(default_factory=list)
 
     # ─── validation ─────────────────────────────────────────────────────
@@ -254,6 +259,7 @@ class BettingPolicy:
         staked_today: float = 0.0,
         bets_today: int = 0,
         open_exposure: float = 0.0,
+        human_approved: bool = False,
     ) -> Decision:
         """The single gate. Every field is a number or a known string; nothing here reads
         free text, so no content fetched from a bookmaker can influence the outcome.
@@ -318,6 +324,18 @@ class BettingPolicy:
                 Verdict.ASK,
                 f"inside quiet hours {self.quiet_hours[0]}-{self.quiet_hours[1]}",  # type: ignore[index]
                 deferred=True,
+                stake=stake,
+            )
+        from .approval import required as approval_required
+
+        if not human_approved and approval_required(self):
+            # Layers on top of auto: the owner opted into unattended placement, but
+            # the default lock still wants a human to see book, selections, odds,
+            # stake and potential return before money moves.
+            return Decision(
+                Verdict.ASK,
+                "approval required before a real-money bet "
+                "(SPORTSDATA_REQUIRE_BET_APPROVAL / require_bet_approval; default on)",
                 stake=stake,
             )
         return Decision(Verdict.PLACE, f"inside policy at {book}: edge {edge:.2%}, stake {stake:.2f}", stake=stake)

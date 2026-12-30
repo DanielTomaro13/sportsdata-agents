@@ -579,6 +579,8 @@ async def merge_duplicate_fixtures(
         counts: dict[uuid.UUID, int] = {}
         for (fid, n) in (await session.execute(
                 select(Event.fixture_id, func.count()).group_by(Event.fixture_id))).all():
+            if fid is None:
+                continue
             counts[fid] = int(n)
         now = dt.datetime.now(dt.UTC)
         window = {(now + dt.timedelta(days=o)).strftime("%Y-%m-%d")

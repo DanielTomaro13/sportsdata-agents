@@ -20,8 +20,8 @@ python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 
 ## Ground rules
 
-- **Advisory only** — no agent places bets or moves money; the deny-filter and
-  spec validator enforce this and PRs weakening it won't merge.
+- **Money path** — agents do not get raw placement tools; policy defaults to paper
+  and human approval is on unless explicitly opted out. PRs weakening that won't merge.
 - Grounding is non-negotiable: numbers must come from tool results.
 - Offline tests by default; `live` marks anything hitting real endpoints.
 - No secrets anywhere in the tree — env vars only.

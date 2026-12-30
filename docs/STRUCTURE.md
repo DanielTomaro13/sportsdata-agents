@@ -20,7 +20,8 @@ Top level:
 | `agents/` | the agent runtime, spec loader/models, harness (`ToolDef`, run loop), skills loader, capability label catalogue |
 | `specs/` | the agent specs (one YAML per agent) — the product + ops roster |
 | `skills/` | `<name>/SKILL.md` domain playbooks agents load just-in-time |
-| `tools/` | native (in-process) tools: `registry` (quant + desk), `quant`, `desk`, `tracking`, `monitoring`, `arbitrage`, `dictionary`, `resolution`, `builder`, `ops`, `memory`, `slack_admin` |
+| `tools/` | native (in-process) tools: `registry` (quant + desk), `quant`, `desk`, `tracking`, `monitoring`, `arbitrage`, `dictionary`, `resolution`, `builder`, `ops`, `memory`, `slack_admin`, `betting` |
+| `betting/` | policy, approval lock, adapters, executor, book-capability gateway |
 | `gateway/` | the FastAPI gateway (`app.py`), the web chat UI (`ui/`), conversation store, tasks/SSE, demo surface |
 | `app/` | the desktop supervisor (`supervisor.py` = gateway + conductor) and the setup wizard |
 | `operations/` | the scheduled engine: `ingestion/` (capture→warehouse), `resolution/` (events→fixtures + market dictionary), `monitoring/` (watches→alerts), custodian, `migrate`, `datafeed` (OTA), `refresh_books` |

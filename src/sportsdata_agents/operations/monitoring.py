@@ -549,7 +549,7 @@ async def _racing_board(session: AsyncSession, event_name: str, market: str,
         number, name = name_to_number.get(target, ""), target
     quotes: dict[str, float] = {}
     thin: set[str] = set()
-    for other_book, odds, sel, meta in race_rows:
+    for other_book, odds_f, sel, meta in race_rows:
         if other_book == book:
             continue
         sel_l = sel.lower()
@@ -560,7 +560,7 @@ async def _racing_board(session: AsyncSession, event_name: str, market: str,
         is_ours = (runner == name if runner and name
                    else bool((number and sel_l == number) or (name and sel_l == name)))
         if is_ours and other_book not in quotes:
-            quotes[other_book] = odds
+            quotes[other_book] = float(odds_f)
             matched = meta.get("total_matched")
             try:
                 # a near-untraded exchange price is takeable but weak — show
@@ -2488,8 +2488,9 @@ async def _watch_bsp_value(
             prob_by_number.setdefault(str(sel), float(prob))
         names = {str(r.get("number")): str(r.get("name") or "") for r in race.runners or []}
         picks: list[dict[str, Any]] = []
-        for number, prob in sorted(prob_by_number.items(), key=lambda kv: -kv[1]):
-            if not 0.0 < prob < 1.0:
+        for number, prob_f in sorted(prob_by_number.items(), key=lambda kv: -kv[1]):
+            win_prob = float(prob_f)
+            if not 0.0 < win_prob < 1.0:
                 continue
             name = names.get(number, "")
             if not name:
@@ -2511,14 +2512,14 @@ async def _watch_bsp_value(
                 continue
             back = float(snap.odds)
             effective = 1.0 + (back - 1.0) * (1.0 - commission)
-            edge_pct = (effective * prob - 1.0) * 100.0
+            edge_pct = (effective * win_prob - 1.0) * 100.0
             if edge_pct < min_edge:
                 continue
             if edge_pct > max_edge:
                 continue  # a form fair THIS far under the whole market is a
                 # model artifact (thin field, stale runs), not a 3x edge
-            kelly = _kelly_stake(prob, effective, bankroll)
-            picks.append({"number": number, "name": name, "prob": prob,
+            kelly = _kelly_stake(win_prob, effective, bankroll)
+            picks.append({"number": number, "name": name, "prob": win_prob,
                           "back": back, "effective": effective,
                           "edge_pct": edge_pct, "kelly": kelly,
                           "matched": matched, "snap": snap})

@@ -27,6 +27,8 @@ design — every tool schema rides every call).
 | **bet_tracker** | fast | Journals your bets, settles results, reports P&L/ROI/hit-rate/CLV. |
 | **bankroll_manager** | fast | Kelly/flat sizing guidance + the exposure gate (caps against bankroll + open bets). |
 | **bet_notifier** | fast | Formats a recommendation for delivery (selection, book, price, sizing, reasoning, sources). |
+| **sgm_desk** | balanced | Builds and prices same-game multis/multis from each book's own pricer; proposes, never places. |
+| **bet_desk** | balanced | Requests a fresh price, proposes a bet for approval, reads balance / open bets / status. |
 | **news_scout** | fast | Pre-game intel from X + league news: injuries, team news, weather — confirmed vs chatter. |
 | **market_steward** | fast | Maintains the canonical market dictionary (as data); safe aliases applied, ambiguous reported. |
 | **concierge** | fast | Plain-language explainer of the team's findings. |
@@ -34,9 +36,11 @@ design — every tool schema rides every call).
 | **agent_builder** | balanced | Builds a custom agent from a plain-English goal (drafts prompt, picks data + skills, versions it). |
 | **slack_manager** | fast | Slack workspace housekeeping (add-on). |
 
-**Advisory invariant:** no product agent places a bet or moves money. Sizing tools
-compute a *fraction* (`kelly_fraction`), never a stake; money-verb tool names are
-denied by construction.
+**Placement invariant:** no product agent is granted a raw `*_place_bet` tool, and the
+harness refuses those calls. `sgm_desk` and `bet_desk` quote, request a price, and
+`bet_propose`. The policy defaults to `paper`, and real-money placement requires human
+approval unless the owner opts out. Sizing tools compute a *fraction* (`kelly_fraction`);
+the policy turns that into a stake.
 
 ### The growth loop (the generalist)
 
@@ -72,7 +76,7 @@ tool. This is the self-improvement loop: telemetry → proposal → CI → human
 
 ## Data capabilities
 
-Agents reach **65 of the data plane's 79** capability tags — all of `racing.*`, all of
+Agents reach **65 of the data plane's 80** capability tags — all of `racing.*`, all of
 `prediction.*`, all of `fantasy.*`, the priced surfaces, the live plane, the stats
 surfaces, `ref.*`, `social.*` and `content.news`. Counting both doors (capability tags
 and `mcp_groups`), agents reach **680 of 830 tools**.

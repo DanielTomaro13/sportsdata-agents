@@ -92,8 +92,9 @@ the free tier — never locked out. Ops agents are never gated. See [../PRICING.
   extends the allowlist for advanced binds.
 - `--demo-only` is the only internet-facing mode (curated demo prompts + leads,
   no header-trusted routes, its own gate).
-- No agent ever places a bet or moves money — advisory only, enforced in code
-  (money-verb tools are denied), not just prompts.
+- Agents never receive raw `*_place_bet` tools; the harness refuses those calls.
+  Placement goes through policy → approval (default on) → a single write. Paper mode
+  is the default.
 - Egress is only model-API calls + the user's own Slack/Discord + the OTA fetch
   the user runs. Bets, models and bankroll notes never leave the machine.
 
