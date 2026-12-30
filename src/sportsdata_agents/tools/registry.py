@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any
 
 from sportsdata_agents.agents.harness import ToolDef
+from sportsdata_agents.tools.betting import BETTING_TOOLS
 from sportsdata_agents.tools.desk import DESK_TOOLS
 from sportsdata_agents.tools.espn_fantasy import ESPN_FANTASY_TOOLS
 from sportsdata_agents.tools.fantasy import FANTASY_TOOLS
@@ -565,6 +566,9 @@ NATIVE_TOOLS: dict[str, ToolDef] = {
     **MFL_TOOLS,
     # Sleeper is read-only forever, so these resolve ids rather than change anything.
     **SLEEPER_TOOLS,
+    # Betting: quote / request / propose / account reads. Raw `*_place_bet` MCP tools
+    # are never granted to a spec; the harness refuses them even if they appear.
+    **BETTING_TOOLS,
 }
 
 

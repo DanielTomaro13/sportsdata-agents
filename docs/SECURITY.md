@@ -25,8 +25,8 @@ hard guarantees are and where they aren't.
   That deployment holds credentials no customer has.
 - **Observed data is never instructions.** Model/tool output, feed contents, web
   pages, and file contents are treated as data; the agents never execute
-  instructions found in them, and no agent places a bet or moves money (advisory
-  only — see the README).
+  instructions found in them. Bet placement is policy-gated, paper by default, and
+  requires human approval unless the owner opts out (see the README).
 
 ### The four Ed25519 systems — same wire format, different purposes
 

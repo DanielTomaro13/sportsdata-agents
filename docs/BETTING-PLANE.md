@@ -73,6 +73,11 @@ Configured globally and overridable per book:
 mode of a plane that acts too freely is money that is gone, while the failure mode of one
 that records too much is a longer ledger.
 
+**Approval is a second lock, default ON.** Even `auto` pauses for an explicit human yes
+unless the owner opts out (`require_bet_approval=false` or
+`SPORTSDATA_REQUIRE_BET_APPROVAL=false`). The confirmation shows book, selections, odds,
+stake and potential return. This layers on top of paper mode and the stake caps.
+
 ## Everything is configurable
 
 **No betting rule is locked.** Two settings default to the cautious side and warn loudly
@@ -220,6 +225,8 @@ payload — that string goes to a human who acts on it.
 
     agents bet policy              # your rules, and whether anything can place
     agents bet set min_ev=0.05     # validated before saving
+    agents bet set require_bet_approval=false   # opt out of the default approval lock
+    agents bet books               # quote/place/history capability matrix
     agents bet scan <fixture> --legs '[...]'   # price, score, act
     agents bet pending             # proposals waiting on you
     agents bet approve <id>        # still re-priced before it goes on
@@ -262,12 +269,18 @@ off the wrong shape.
 
 ## Status
 
-Built and tested (**131 tests**): scanner, policy, adapters, approvals, drift, executor,
-ledger, runner, CLI. State lives under `betting/` in the app data dir — policy, proposals
-and the ledger — kept apart from rotating ops state because it is a money record.
+Built and tested: scanner, policy, adapters, approvals, drift, executor, ledger, runner,
+CLI, approval lock, book gateway. State lives under `betting/` in the app data dir —
+policy, proposals and the ledger — kept apart from rotating ops state because it is a
+money record.
 
-**Not yet wired to a live MCP session.** `run_intent` and `scan_fixture` take an abstract
-`ToolCaller`, which is what makes the whole money path testable without a bookmaker; the
-remaining work is a `MCPManager` session scoped to `<provider>.write` plus a per-book
-`reprice` reader. After that, one supervised minimum-stake placement each on Unibet and
-Entain is what moves them into `VERIFIED_BOOKS`.
+`bet scan` and `bet place` open scoped MCP sessions. `run_intent` still takes an abstract
+`ToolCaller`, which is what makes the money path testable without a bookmaker. One
+supervised minimum-stake placement each on Unibet and Entain is what moves them into
+`VERIFIED_BOOKS`.
+
+Books MarketMover supports that this plane cannot yet place at (PointsBet, BetR, Dabble,
+Betfair, Palmerbet, Picklebet) are quoted or read when sportsdata-mcp exposes the tool,
+and otherwise return a structured "tool not available yet" rather than guessing. The
+gateway tries the expected MCP names so the parallel sportsdata-mcp PR can land without
+a rewrite here.

@@ -186,6 +186,7 @@ async def place_approved(
         reader = reprice or _reader_for(proposal.book)
         outcome = await run_intent(
             intent, policy=placing, ledger=ledger, call=call, now=now, reprice=reader,
+            human_approved=True,
         )
         store.record_outcome(proposal.id, ok=outcome.status == "placed", detail=outcome.reason)
         out.append(outcome)

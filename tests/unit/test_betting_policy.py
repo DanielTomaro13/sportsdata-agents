@@ -28,6 +28,9 @@ MIDNIGHT = datetime(2026, 8, 27, 2, 0, tzinfo=UTC)
 def auto(book: str = "sportsbet", **kw) -> BettingPolicy:
     """A policy that WILL place, so a test that expects a refusal is testing the rule it
     names rather than the timid defaults."""
+    # Existing PLACE assertions are about edge/budget/quiet hours, not the approval
+    # lock. The lock itself is covered in test_bet_approval_default.py.
+    kw.setdefault("require_bet_approval", False)
     return BettingPolicy(book_modes={book: "auto"}, books=[book], **kw)
 
 
@@ -60,7 +63,8 @@ def test_an_unverified_auto_downgrades_to_ask_by_default(book: str) -> None:
 @pytest.mark.parametrize("book", ["unibet", "entain"])
 def test_the_owner_can_turn_unverified_auto_on(book: str) -> None:
     """It is the owner's money and the owner's call. One flag."""
-    p = BettingPolicy(book_modes={book: "auto"}, books=[book], allow_unverified_auto=True)
+    p = BettingPolicy(book_modes={book: "auto"}, books=[book], allow_unverified_auto=True,
+                      require_bet_approval=False)
     assert p.decide(book=book, edge=0.20, odds=3.0, now=NOON).verdict is Verdict.PLACE
 
 
@@ -72,14 +76,14 @@ def test_turning_it_on_is_warned_about_not_blocked(caplog) -> None:
 
 @pytest.mark.parametrize("book", ["sportsbet", "tab"])
 def test_a_verified_book_places_without_the_flag(book: str) -> None:
-    p = BettingPolicy(book_modes={book: "auto"}, books=[book])
+    p = BettingPolicy(book_modes={book: "auto"}, books=[book], require_bet_approval=False)
     assert p.decide(book=book, edge=0.20, odds=3.0, now=NOON).verdict is Verdict.PLACE
 
 
 def test_a_global_auto_still_covers_unverified_books() -> None:
     """`mode="auto"` with no book list applies to every known book. It constructs, and
     the unverified ones ask unless the flag is set."""
-    p = BettingPolicy(mode="auto")
+    p = BettingPolicy(mode="auto", require_bet_approval=False)
     assert p.decide(book="sportsbet", edge=0.2, odds=3.0, now=NOON).verdict is Verdict.PLACE
     assert p.decide(book="unibet", edge=0.2, odds=3.0, now=NOON).verdict is Verdict.ASK
 
@@ -88,7 +92,8 @@ def test_a_zero_or_negative_edge_floor_is_allowed_but_warned(caplog) -> None:
     """The owner may run at any floor. At zero it warns, because every candidate then
     clears and the plane donates the vig at machine speed."""
     with caplog.at_level("WARNING"):
-        p = BettingPolicy(min_ev=0.0, book_modes={"sportsbet": "auto"}, books=["sportsbet"])
+        p = BettingPolicy(min_ev=0.0, book_modes={"sportsbet": "auto"}, books=["sportsbet"],
+                          require_bet_approval=False)
     assert any("min_ev" in r.getMessage() for r in caplog.records)
     assert p.decide(book="sportsbet", edge=0.0, odds=3.0, now=NOON).verdict is Verdict.PLACE
 
@@ -197,7 +202,7 @@ def test_never_means_never() -> None:
 
 
 def test_per_book_mode_overrides_the_global_one() -> None:
-    p = BettingPolicy(mode="paper", book_modes={"sportsbet": "auto"})
+    p = BettingPolicy(mode="paper", book_modes={"sportsbet": "auto"}, require_bet_approval=False)
     assert p.decide(book="sportsbet", edge=0.2, odds=3.0, now=NOON).verdict is Verdict.PLACE
     assert p.decide(book="tab", edge=0.2, odds=3.0, now=NOON).verdict is Verdict.PAPER
 
@@ -257,7 +262,7 @@ def test_the_unverified_default_survives_a_round_trip(tmp_path) -> None:
     assert load_policy(path).allow_unverified_auto is False
 
     save_policy(BettingPolicy(book_modes={"unibet": "auto"}, books=["unibet"],
-                              allow_unverified_auto=True), path)
+                              allow_unverified_auto=True, require_bet_approval=False), path)
     back = load_policy(path)
     assert back.allow_unverified_auto is True
     assert back.decide(book="unibet", edge=0.2, odds=3.0, now=NOON).verdict is Verdict.PLACE

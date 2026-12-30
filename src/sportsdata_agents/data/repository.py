@@ -33,7 +33,7 @@ class Repository[T: TenantScopedModel]:
         self.session = session
         self.scope = scope
 
-    def _scoped(self, stmt: Select[tuple[T]]) -> Select[tuple[T]]:
+    def _scoped(self, stmt: Select[Any]) -> Select[Any]:
         return stmt.where(
             self.model.tenant_id == self.scope.tenant_id,
             self.model.workspace_id == self.scope.workspace_id,
@@ -51,10 +51,12 @@ class Repository[T: TenantScopedModel]:
 
     async def get(self, id_: uuid.UUID) -> T | None:
         stmt = self._scoped(select(self.model).where(self.model.id == id_))
-        return (await self.session.execute(stmt)).scalar_one_or_none()
+        row = (await self.session.execute(stmt)).scalar_one_or_none()
+        return row
 
     async def list(self) -> Sequence[T]:
-        return (await self.session.execute(self._scoped(select(self.model)))).scalars().all()
+        rows = (await self.session.execute(self._scoped(select(self.model)))).scalars().all()
+        return list(rows)
 
     async def count(self) -> int:
         stmt = (

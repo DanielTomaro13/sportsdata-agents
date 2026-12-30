@@ -100,6 +100,14 @@ capped by its per-run ceiling. Details:
 | Commercial path | the billing webhook + licence-refresh endpoint reachable |
 | Updates | app releases ([RELEASE.md](../RELEASE.md)); OTA data (`agents update-data`) |
 
+## Betting
+
+`agents bet policy` shows the rules. Default mode is `paper`. Default
+`require_bet_approval` is on: even `auto` asks a human, showing book, selections,
+odds, stake and potential return. Opt out with `agents bet set require_bet_approval=false`
+or `SPORTSDATA_REQUIRE_BET_APPROVAL=false`. `agents bet books` lists quote/place/history
+coverage. Quote and request tools never place.
+
 ## Updating
 
 See [UPDATING.md](UPDATING.md) — three channels: OTA data (`agents update-data`),

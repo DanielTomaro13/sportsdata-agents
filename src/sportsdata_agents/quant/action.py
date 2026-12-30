@@ -75,6 +75,6 @@ def rank_value_board(
             for event_id, group in by_event.items()
             if len(group) > 1
         ),
-        key=lambda g: -g["combined_score"],
+        key=lambda g: -float(g["combined_score"]),
     )
     return {"board": rows, "correlated_exposure": correlated}

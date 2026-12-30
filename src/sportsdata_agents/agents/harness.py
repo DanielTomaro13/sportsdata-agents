@@ -247,7 +247,7 @@ class Harness:
                 # Allowed since 2026-08-27, but loud: a toolset that can move real money
                 # is worth seeing in a log before it does. The gate that decides whether a
                 # bet is actually placed is sportsdata_agents.betting.policy.
-                logger.warning("agent %r is armed with the money tool %r", spec.id, name)
+                logger.warning("agent %r is armed with the money tool %r — calls will be refused", spec.id, name)
 
         # §8.1: spec limits are clamped to the workspace's ceilings.
         b = workspace.budgets
@@ -581,14 +581,22 @@ class Harness:
         return payload
 
     async def _execute_tool_inner(self, name: str, arguments: dict[str, Any]) -> tuple[str, bool]:
-        if moves_money(name):
-            logger.warning("MONEY TOOL CALLED by agent: %s", name)
         deny = CURRENT_MCP_DENY.get()  # B2: scoped-out provider — never shown, never run
         if deny and name.split("_", 1)[0] in deny:
             return f"error: tool {name!r} is outside this conversation's data scope", False
         tool = self.tools.get(name)
         if tool is None:
             return f"error: unknown tool {name!r}; available: {sorted(self.tools)}", False
+        if moves_money(name):
+            # A model must not hold the chequebook. Placement goes through the native
+            # betting tools, which run policy → approval → single write. Logging alone
+            # was not a gate: a granted place_bet tool would have been callable.
+            logger.warning("MONEY TOOL REFUSED for agent: %s", name)
+            return (
+                f"error: tool {name!r} moves real money and cannot be called by an agent. "
+                "Use bet_propose / sgm_quote; a human approval is required by default.",
+                False,
+            )
         try:
             output = await tool.execute(arguments)
         except Exception as e:

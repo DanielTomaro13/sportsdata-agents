@@ -114,6 +114,7 @@ async def run_intent(
     now: datetime | None = None,
     on_ask: Callable[[Intent, Decision], Awaitable[None]] | None = None,
     reprice: Callable[[Any], float] | None = None,
+    human_approved: bool = False,
 ) -> Outcome:
     """Run one candidate bet all the way through. Never raises for an ordinary refusal —
     a refusal is an outcome and is recorded as one."""
@@ -128,6 +129,7 @@ async def run_intent(
         staked_today=ledger.staked_on(today),
         bets_today=ledger.bets_on(today),
         open_exposure=ledger.open_exposure(),
+        human_approved=human_approved,
     )
 
     def record(status: str, reason: str, *, stake: float = 0.0, price: float = 0.0,

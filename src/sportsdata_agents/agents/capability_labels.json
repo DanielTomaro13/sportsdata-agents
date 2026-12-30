@@ -103,6 +103,10 @@
     "description": "Track report for a meeting \u2014 going, rail position and weather.",
     "label": "Track conditions"
   },
+  "ref.archive_coverage": {
+    "description": "Historical row counts and date bounds for a specified data source and sport.",
+    "label": "Archive coverage"
+  },
   "ref.coaches": {
     "description": "Coach catalogue / coaching records.",
     "label": "Coaches"

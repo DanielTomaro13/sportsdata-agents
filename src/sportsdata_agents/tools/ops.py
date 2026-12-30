@@ -397,7 +397,7 @@ def ops_tools(session_factory: async_sessionmaker[AsyncSession] | None = None) -
                 stale.append({"feed": feed.name, "provider": feed.provider,
                               "reason": f"no snapshots in {hours}h"})
                 continue
-            latest = dt.datetime.fromisoformat(row["latest"])
+            latest = dt.datetime.fromisoformat(str(row["latest"]))
             if latest.tzinfo is None:
                 latest = latest.replace(tzinfo=dt.UTC)
             if now - latest > grace:
@@ -522,15 +522,16 @@ def ops_tools(session_factory: async_sessionmaker[AsyncSession] | None = None) -
                     .group_by(AgentRun.agent, AgentRun.tier)
                 )
             ).all()
-        out = [
+        out: list[dict[str, Any]] = [
             {"agent": agent, "tier": tier or "?", "runs": n,
              "cost_usd": round(float(cost or 0), 4),
              "avg_latency_ms": int(latency or 0)}
             for agent, tier, n, cost, latency in rows
         ]
-        out.sort(key=lambda r: -r["cost_usd"])
+        out.sort(key=lambda r: -float(r["cost_usd"]))
+        total_cost = sum(float(r["cost_usd"]) for r in out)
         return {"days": days, "by_agent_tier": out,
-                "total_cost_usd": round(sum(r["cost_usd"] for r in out), 4)}
+                "total_cost_usd": round(total_cost, 4)}
 
     async def run_offline_evals(args: dict[str, Any]) -> Any:
         """Run the offline eval suite and gate it against the committed baseline."""

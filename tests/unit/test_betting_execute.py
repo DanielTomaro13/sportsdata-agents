@@ -52,6 +52,7 @@ def intent(**kw) -> Intent:
 
 
 def auto_policy(**kw) -> BettingPolicy:
+    kw.setdefault("require_bet_approval", False)
     return BettingPolicy(book_modes={"sportsbet": "auto"}, books=["sportsbet"], **kw)
 
 

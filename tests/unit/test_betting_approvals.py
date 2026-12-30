@@ -165,7 +165,8 @@ async def test_a_scan_acts_on_the_best_candidate_only(tmp_path) -> None:
         "sportsbet_price_slip": {"betBuilds": [{"betCombinations": [{"betEnhancedPrice": 3.6}]}]},
         "sportsbet_place_bet": {"betId": "B1"},
     })
-    policy = BettingPolicy(mode="auto", books=["sportsbet", "tab", "unibet"])
+    policy = BettingPolicy(mode="auto", books=["sportsbet", "tab", "unibet"],
+                           require_bet_approval=False)
     result = await runner.scan_fixture(
         comparison=COMPARISON, fixture_id="f1", policy=policy,
         ledger=Ledger(tmp_path / "l.jsonl"), call=calls, now=NOON)
@@ -298,7 +299,7 @@ async def test_a_scan_will_not_place_without_a_readable_re_price(tmp_path) -> No
     calls = Calls(answers={"sportsbet_price_slip": {}, "sportsbet_place_bet": {"betId": "B1"}})
     result = await runner.scan_fixture(
         comparison=COMPARISON, fixture_id="f1",
-        policy=BettingPolicy(mode="auto", books=["sportsbet"]),
+        policy=BettingPolicy(mode="auto", books=["sportsbet"], require_bet_approval=False),
         ledger=Ledger(tmp_path / "l.jsonl"), call=calls, now=NOON)
     assert result.outcome.status == "rejected"
     assert "sportsbet_place_bet" not in calls.seen
@@ -312,7 +313,8 @@ async def test_a_scan_abandons_a_bet_whose_price_shortened(tmp_path) -> None:
     })
     result = await runner.scan_fixture(
         comparison=COMPARISON, fixture_id="f1",
-        policy=BettingPolicy(mode="auto", books=["sportsbet"], max_price_drift=0.02),
+        policy=BettingPolicy(mode="auto", books=["sportsbet"], max_price_drift=0.02,
+                             require_bet_approval=False),
         ledger=Ledger(tmp_path / "l.jsonl"), call=calls, now=NOON)
     assert result.outcome.status == "rejected"
     assert "shortened" in result.outcome.reason
@@ -339,7 +341,7 @@ async def test_a_dead_token_is_caught_before_the_money_call(tmp_path) -> None:
                     validate_args={"body": {}})
     out = await run_intent(
         intent, policy=BettingPolicy(book_modes={"unibet": "auto"}, books=["unibet"],
-                                     allow_unverified_auto=True),
+                                     allow_unverified_auto=True, require_bet_approval=False),
         ledger=Ledger(tmp_path / "l.jsonl"), call=calls, now=NOON,
         reprice=live.read_unibet_price)
 
@@ -362,7 +364,7 @@ async def test_a_coupon_the_book_refuses_never_reaches_the_money_call(tmp_path) 
                     validate_args={"body": {}})
     out = await run_intent(
         intent, policy=BettingPolicy(book_modes={"unibet": "auto"}, books=["unibet"],
-                                     allow_unverified_auto=True),
+                                     allow_unverified_auto=True, require_bet_approval=False),
         ledger=Ledger(tmp_path / "l.jsonl"), call=calls, now=NOON,
         reprice=live.read_unibet_price)
 

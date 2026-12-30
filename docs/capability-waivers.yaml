@@ -21,7 +21,7 @@
 #           added to sportsdata-mcp and not published yet. Temporary and expected: the
 #           two repos version independently and CI installs the released wheel.
 # Skew is reported, never failed. It resolves itself the moment the data plane ships.
-generated_from: "0.29.0"
+generated_from: "0.34.0"
 
 waivers:
   # ── planned: discovery (phase 5) ─────────────────────────────────────
@@ -89,6 +89,12 @@ waivers:
   content.photo:
     status: niche
     reason: Photo assets. As content.video — an LLM agent cannot use the image.
+  ref.archive_coverage:
+    status: niche
+    reason: >-
+      ParlayAPI historical row-count metadata for one archive source. Useful to an
+      operator checking coverage, not to a product agent answering a price or stats
+      question. Single-provider, so it must not be carried.
 
   # ── upstream placeholder ─────────────────────────────────────────────
   sport.example:
