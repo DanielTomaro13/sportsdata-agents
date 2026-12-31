@@ -106,7 +106,9 @@ capped by its per-run ceiling. Details:
 `require_bet_approval` is on: even `auto` asks a human, showing book, selections,
 odds, stake and potential return. Opt out with `agents bet set require_bet_approval=false`
 or `SPORTSDATA_REQUIRE_BET_APPROVAL=false`. `agents bet books` lists quote/place/history
-coverage. Quote and request tools never place.
+coverage. Quote and request tools never place. Cash-out quotes are reads. Cash-out
+execution is unverified and off unless `SPORTSDATA_ALLOW_UNVERIFIED_CASHOUT=true`.
+`bet_approval_status` reports the approval lock.
 
 ## Updating
 

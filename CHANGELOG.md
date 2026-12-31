@@ -3,11 +3,22 @@
 ## Unreleased
 
 ### Added
+- Gateway catalogue aligned with sportsdata-mcp 0.35.0 tool names, including
+  Palmerbet/Picklebet placement, SGM/SRM quotes, cash-out quotes
+  (`tab_cashout_offers`, `betr_cashout_quote`, `picklebet_cashout_quote`) and
+  `sportsdata_bet_approval_status`.
 - Placement at PointsBet, BetR, Dabble, Betfair, Palmerbet and Picklebet through
   the gateway: MCP tool first, local adapter second when a session token is in
   the environment.
-- Betfair LAY, unmatched-order cancel/replace, and cash-out execution where the
-  book exposes it. Cash-out quotes stay reads.
+- Betfair LAY and unmatched-order cancel. Cash-out quotes stay reads.
+
+### Changed
+- Cash-out execution is unverified and off by default. The MCP never captured the
+  write bodies, and local cash-out adapters carry the same risk. Opt in only with
+  `SPORTSDATA_ALLOW_UNVERIFIED_CASHOUT=true`.
+- Betfair modify/replace is gone: cancel the unmatched order and place a new one.
+- Dropped MCP names the server does not ship (Unibet balance/history/open bets,
+  Picklebet balance, `pointsbet_multi_price`, invented cash-out execution tools).
 - `trading_desk` agent and native tools `lay_propose`, `cashout_quote`,
   `cashout_propose`, `cancel_propose`.
 - Value scout and arb hunter now carry `market_fair_signal` (book vs exchange
@@ -21,7 +32,8 @@
   still apply.
 - `sgm_desk` and `bet_desk` agents, plus `sgm_building` and `bet_placement` skills.
 - Native tools: `sgm_quote`, `sgm_request`, `bet_propose`, `book_capabilities`,
-  `account_balance`, `open_bets`, `bet_status`, `market_fair_signal`.
+  `bet_approval_status`, `account_balance`, `open_bets`, `bet_status`,
+  `market_fair_signal`.
 - Book capability gateway covering the MarketMover AU books, calling sportsdata-mcp
   tools when they exist and reporting a structured gap when they do not.
 - Public-data market signal: cross-book consensus vs best book vs exchange back/lay

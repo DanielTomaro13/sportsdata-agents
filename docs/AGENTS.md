@@ -40,7 +40,9 @@ design — every tool schema rides every call).
 **Placement invariant:** no product agent is granted a raw `*_place_bet` tool, and the
 harness refuses those calls. `sgm_desk`, `bet_desk` and `trading_desk` quote and
 propose. The policy defaults to `paper`, and every money-moving action (place, lay,
-cash-out, cancel/modify) requires human approval unless the owner opts out. Sizing tools compute a *fraction* (`kelly_fraction`);
+cash-out, cancel) requires human approval unless the owner opts out. Cash-out
+execution is unverified and off by default; quotes still run. Betfair unmatched
+orders are cancelled and replaced with a new order. Sizing tools compute a *fraction* (`kelly_fraction`);
 the policy turns that into a stake.
 
 ### The growth loop (the generalist)

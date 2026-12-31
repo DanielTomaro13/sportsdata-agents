@@ -16,6 +16,7 @@ from sportsdata_agents.agents.harness import ToolDef
 from sportsdata_agents.betting.approval import confirmation_lines
 from sportsdata_agents.betting.approval import required as approval_required
 from sportsdata_agents.betting.books import (
+    APPROVAL_STATUS_TOOL,
     catalogue,
     quote_sgm,
     read_balance,
@@ -65,14 +66,45 @@ def _caller(groups: list[str]):
 
 async def book_capabilities(args: dict[str, Any]) -> Any:
     """Which books this plane can quote, place, or read, and which MCP tools it will try."""
-    return {"books": catalogue(), "approval_required": approval_required()}
+    return {
+        "books": catalogue(),
+        "approval_required": approval_required(),
+        "cashout_execute": False,
+        "cashout_execute_unverified": True,
+        "mcp_approval_status_tool": APPROVAL_STATUS_TOOL,
+    }
+
+
+async def bet_approval_status_tool(args: dict[str, Any]) -> Any:
+    """Report the agents approval lock, and the MCP server's matching status when present."""
+    local = {
+        "require_bet_approval": approval_required(),
+        "env": "SPORTSDATA_REQUIRE_BET_APPROVAL",
+        "default": True,
+        "source": "sportsdata-agents",
+    }
+    try:
+        mcp_status = await _mcp_call(APPROVAL_STATUS_TOOL, {}, [])
+    except Exception as exc:
+        return {
+            **local,
+            "mcp": None,
+            "mcp_reason": (
+                f"{APPROVAL_STATUS_TOOL} is not available on this data plane "
+                f"({type(exc).__name__}: {exc}). Agents approval still defaults on."
+            ),
+        }
+    return {**local, "mcp": mcp_status, "mcp_tool": APPROVAL_STATUS_TOOL}
 
 
 async def sgm_quote_tool(args: dict[str, Any]) -> Any:
     """Price a same-game multi (or multi) at one book, or at every book that can quote."""
     books = args.get("books") or ([args["book"]] if args.get("book") else None)
     if not books:
-        books = ["sportsbet", "tab", "entain", "unibet", "pointsbet", "betr"]
+        books = [
+            "sportsbet", "tab", "entain", "unibet", "pointsbet", "betr",
+            "dabble", "palmerbet", "picklebet",
+        ]
     payload = dict(args.get("params") or {})
     # Allow top-level kwargs besides book/books/params.
     for key, value in args.items():
@@ -147,7 +179,15 @@ async def bet_status_tool(args: dict[str, Any]) -> Any:
     kwargs = {}
     if args.get("bet_id"):
         kwargs["bet_id"] = args["bet_id"]
-    result = await read_history(_caller(_groups_for(book, account=True)), book, **kwargs)
+    from sportsdata_agents.betting.books import capability
+
+    cap = capability(book)
+    if cap is not None and cap.status:
+        result = await dispatch(
+            book, "history", mcp=_caller(_groups_for(book, account=True)), **kwargs,
+        )
+    else:
+        result = await read_history(_caller(_groups_for(book, account=True)), book, **kwargs)
     return {"book": book, "ok": result.ok, "tool": result.tool,
             "history": result.payload, "reason": result.reason, "tried": result.tried}
 
@@ -265,9 +305,18 @@ async def cashout_propose_tool(args: dict[str, Any]) -> Any:
 
 async def cashout_quote_tool(args: dict[str, Any]) -> Any:
     book = str(args["book"])
-    result = await dispatch(book, "cashout_quote", payload=dict(args.get("payload") or {}))
-    return {"book": book, "ok": result.ok, "tool": result.tool,
-            "quote": result.payload, "reason": result.reason, "note": "Quote only. Nothing was cashed out."}
+    payload = dict(args.get("payload") or {})
+    result = await dispatch(
+        book, "cashout_quote",
+        mcp=_caller(_groups_for(book, account=True)),
+        payload=payload,
+        **payload,
+    )
+    return {
+        "book": book, "ok": result.ok, "tool": result.tool,
+        "quote": result.payload, "reason": result.reason,
+        "note": "Quote only. Cash-out execution is unverified and off by default.",
+    }
 
 
 async def cancel_propose_tool(args: dict[str, Any]) -> Any:
@@ -277,7 +326,10 @@ async def cancel_propose_tool(args: dict[str, Any]) -> Any:
 BETTING_TOOLS: dict[str, ToolDef] = {
     "book_capabilities": ToolDef(
         name="book_capabilities",
-        description="List bookmaker quote/place/balance/history capabilities this plane can reach via sportsdata-mcp.",
+        description=(
+            "List bookmaker quote/place/balance/history capabilities this plane can reach "
+            "via sportsdata-mcp 0.35.0. Cash-out execution is unverified and off by default."
+        ),
         parameters={"type": "object", "properties": {}},
         execute=book_capabilities,
     ),
@@ -400,9 +452,22 @@ BETTING_TOOLS: dict[str, ToolDef] = {
         },
         execute=lay_propose_tool,
     ),
+    "bet_approval_status": ToolDef(
+        name="bet_approval_status",
+        description=(
+            "Report whether real-money actions currently require human approval. "
+            "Reads the agents lock and, when the data plane exposes it, "
+            "sportsdata_bet_approval_status. Default is on."
+        ),
+        parameters={"type": "object", "properties": {}},
+        execute=bet_approval_status_tool,
+    ),
     "cashout_propose": ToolDef(
         name="cashout_propose",
-        description="Propose cashing out an open bet. Quote first; execution needs approval by default.",
+        description=(
+            "Propose cashing out an open bet. Quote first. Execution is unverified and "
+            "off by default because the write bodies were never captured."
+        ),
         parameters={
             "type": "object",
             "properties": {
@@ -418,7 +483,7 @@ BETTING_TOOLS: dict[str, ToolDef] = {
     ),
     "cashout_quote": ToolDef(
         name="cashout_quote",
-        description="Read a cash-out quote. Does not cash out.",
+        description="Read a cash-out quote (TAB, BetR, Picklebet, Betfair availability). Does not cash out.",
         parameters={
             "type": "object",
             "properties": {"book": {"type": "string"}, "payload": {"type": "object"}},

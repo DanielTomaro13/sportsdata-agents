@@ -18,6 +18,7 @@ import os
 from typing import Any
 
 ENV_NAME = "SPORTSDATA_REQUIRE_BET_APPROVAL"
+CASHOUT_ENV_NAME = "SPORTSDATA_ALLOW_UNVERIFIED_CASHOUT"
 
 _FALSE = frozenset({"0", "false", "no", "off"})
 _TRUE = frozenset({"1", "true", "yes", "on"})
@@ -37,6 +38,17 @@ def env_override() -> bool | None:
         return True
     # Fail closed: a typo is not an opt-out.
     return True
+
+
+def unverified_cashout_allowed() -> bool:
+    """Cash-out execution stays off unless the owner opts in with an explicit true.
+
+    Unset, empty, false, or any unrecognised value fails closed. Quotes are unaffected.
+    """
+    raw = os.environ.get(CASHOUT_ENV_NAME)
+    if raw is None:
+        return False
+    return raw.strip().lower() in _TRUE
 
 
 def required(policy: Any | None = None) -> bool:

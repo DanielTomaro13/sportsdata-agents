@@ -80,6 +80,9 @@ REPRICE_TOOL = {
     "unibet": "unibet_sgm_price",
     "pointsbet": "pointsbet_sgm_price",
     "betr": "betr_sgm_price",
+    "dabble": "dabble_sgm_price",
+    "palmerbet": "palmerbet_sgm_price",
+    "picklebet": "picklebet_sgm_price",
 }
 
 

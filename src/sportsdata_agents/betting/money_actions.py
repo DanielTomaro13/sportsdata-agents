@@ -10,9 +10,10 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
-from .approval import confirmation_lines
+from .approval import confirmation_lines, unverified_cashout_allowed
 from .approval import required as approval_required
 from .approvals import Store, new_proposal
+from .books import CASHOUT_EXECUTION_UNVERIFIED
 from .ledger import Entry, Ledger
 from .policy import BettingPolicy
 from .transport import dispatch
@@ -65,6 +66,14 @@ async def propose_or_run(
             "confirmation": confirm,
             "approval_required": approval_required(policy),
         }
+
+    if action == "cashout" and not unverified_cashout_allowed():
+        return record("rejected", CASHOUT_EXECUTION_UNVERIFIED)
+    if action == "modify":
+        return record(
+            "rejected",
+            "Betfair has no modify/replace tool. Cancel the unmatched order, then place a new one.",
+        )
 
     if mode == "never":
         return record("skipped", f"policy: {book} is off")

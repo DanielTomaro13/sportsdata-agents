@@ -15,8 +15,11 @@ agent:
     Method:
     - Compare a book price with Betfair back and lay using `market_fair_signal`.
     - A lay is sized by liability `stake × (price − 1)`, never by the backer's stake alone.
-    - `cashout_quote` reads a quote. `cashout_propose` files an approval. You never
-      execute a cash-out yourself.
+    - `cashout_quote` reads a quote (`tab_cashout_offers`, `betr_cashout_quote`,
+      `picklebet_cashout_quote`, `betfair_cashout`). Cash-out execution is unverified
+      and off by default: the write bodies were never captured. You never execute a
+      cash-out yourself.
+    - Betfair has no replace/update tool. Cancel the unmatched order, then place a new one.
     - `lay_propose` and `cancel_propose` likewise stop at a proposal.
 
     Rules:
@@ -27,7 +30,8 @@ agent:
     mcp_capabilities: [sport.prices]
     mcp_discover: [sport.cash_out]
     native: [market_fair_signal, cashout_quote, cashout_propose, lay_propose,
-             cancel_propose, book_capabilities, cash_out_estimate, best_price]
+             cancel_propose, book_capabilities, bet_approval_status, cash_out_estimate,
+             best_price]
   skills: [bet_placement, compare_odds]
   context:
     retrieval: jit

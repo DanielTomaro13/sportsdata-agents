@@ -279,7 +279,22 @@ money record.
 supervised minimum-stake placement each on Unibet and Entain is what moves them into
 `VERIFIED_BOOKS`.
 
-Placement, lay, cash-out and cancel go through `betting.transport.dispatch`: try the
-MCP tool names first; if they are absent, a local adapter may run when the matching
+Placement, lay, cash-out quotes and cancel go through `betting.transport.dispatch`: try
+the MCP tool names first; if they are absent, a local adapter may run when the matching
 session token is in the environment. Missing MCP tool and missing token fails closed.
 Login, Kasada, Turnstile and captcha are not implemented here.
+
+The catalogue is aligned with sportsdata-mcp **0.35.0** (`13804d1`). Names that the
+server does not ship are not listed. Unibet has no balance, history or open-bets tools.
+Picklebet has no balance tool. PointsBet multi price is `pointsbet_preprice_multis`.
+SGM and multi bets go through each book's normal `*_place_bet`; there is no
+`*_place_sgm` tool. Betfair has no replace/update tool: cancel the unmatched order and
+place a new one.
+
+**Cash-out execution is unverified and off by default.** sportsdata-mcp exposes quotes
+only (`tab_cashout_offers`, `betr_cashout_quote`, `picklebet_cashout_quote`,
+`betfair_cashout`). The write bodies were never captured, and a local HTTP cash-out
+carries the same risk. Quotes still run. Execution stays refused unless
+`SPORTSDATA_ALLOW_UNVERIFIED_CASHOUT=true`, and even then the default approval lock
+still applies. `sportsdata_bet_approval_status` reports the MCP approval setting;
+`bet_approval_status` surfaces it beside the agents lock.

@@ -139,6 +139,11 @@ async def _pointsbet(action: str, headers: dict[str, str], client: httpx.AsyncCl
         body.setdefault("acceptPriceChangeStatus", "Manual")
         return await _request("POST", f"{base}/api/betting/v1/bets", headers=headers, json=body, client=client)
     if action == "cashout":
+        from .approval import unverified_cashout_allowed
+        if not unverified_cashout_allowed():
+            raise LocalBookError(
+                "pointsbet cash-out execution is unverified and off by default"
+            )
         return await _request(
             "POST", f"{base}/api/betting/cash-out-bet", headers=headers,
             json=kw.get("payload") or kw, client=client,
@@ -163,6 +168,11 @@ async def _betr(action: str, headers: dict[str, str], client: httpx.AsyncClient 
             json=kw.get("payload") or kw, client=client,
         )
     if action == "cashout":
+        from .approval import unverified_cashout_allowed
+        if not unverified_cashout_allowed():
+            raise LocalBookError(
+                "betr cash-out execution is unverified and off by default"
+            )
         return await _request(
             "POST", f"{base}/CashOutBet", headers=headers,
             json=kw.get("payload") or kw, client=client,
@@ -208,6 +218,11 @@ async def _palmerbet(action: str, headers: dict[str, str], client: httpx.AsyncCl
             json=kw.get("payload") or kw, client=client,
         )
     if action == "cashout":
+        from .approval import unverified_cashout_allowed
+        if not unverified_cashout_allowed():
+            raise LocalBookError(
+                "palmerbet cash-out execution is unverified and off by default"
+            )
         bet_id = kw.get("bet_id") or (kw.get("payload") or {}).get("bet_id")
         if not bet_id:
             raise LocalBookError("palmerbet cash-out needs bet_id")
@@ -255,7 +270,6 @@ async def _betfair(action: str, headers: dict[str, str], client: httpx.AsyncClie
         "place": "SportsAPING/v1.0/placeOrders",
         "lay": "SportsAPING/v1.0/placeOrders",
         "cancel": "SportsAPING/v1.0/cancelOrders",
-        "modify": "SportsAPING/v1.0/replaceOrders",
         "open_bets": "SportsAPING/v1.0/listCurrentOrders",
         "history": "SportsAPING/v1.0/listClearedOrders",
     }

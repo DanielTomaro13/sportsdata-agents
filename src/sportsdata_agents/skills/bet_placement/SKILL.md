@@ -22,3 +22,6 @@ that names the book, the selections, the odds, the stake and the potential retur
 - `require_bet_approval` is on. Opt-out is explicit:
   `SPORTSDATA_REQUIRE_BET_APPROVAL=false` or `agents bet set require_bet_approval=false`.
 - Stake caps, daily cap and exposure still apply after an opt-out.
+- SGM and multi bets use the book's normal `*_place_bet`.
+- Cash-out quotes are reads. Cash-out execution is unverified and off by default.
+- `bet_approval_status` reports whether approval is currently required.

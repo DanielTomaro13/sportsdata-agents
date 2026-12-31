@@ -15,9 +15,10 @@ pytestmark = pytest.mark.unit
 
 
 def test_betting_tools_are_registered() -> None:
-    for name in ("book_capabilities", "sgm_quote", "sgm_request", "bet_propose",
-                 "account_balance", "open_bets", "bet_status", "market_fair_signal",
-                 "lay_propose", "cashout_propose", "cashout_quote", "cancel_propose"):
+    for name in ("book_capabilities", "bet_approval_status", "sgm_quote", "sgm_request",
+                 "bet_propose", "account_balance", "open_bets", "bet_status",
+                 "market_fair_signal", "lay_propose", "cashout_propose", "cashout_quote",
+                 "cancel_propose"):
         assert name in NATIVE_TOOLS
 
 
@@ -26,7 +27,23 @@ async def test_book_capabilities_lists_approval_default(monkeypatch) -> None:
     monkeypatch.delenv("SPORTSDATA_REQUIRE_BET_APPROVAL", raising=False)
     out = await book_capabilities({})
     assert out["approval_required"] is True
+    assert out["cashout_execute"] is False
     assert any(b["book"] == "sportsbet" for b in out["books"])
+
+
+@pytest.mark.asyncio
+async def test_bet_approval_status_defaults_on_when_mcp_is_absent(monkeypatch) -> None:
+    from sportsdata_agents.tools.betting import bet_approval_status_tool
+
+    monkeypatch.delenv("SPORTSDATA_REQUIRE_BET_APPROVAL", raising=False)
+
+    async def boom(*_a, **_k):
+        raise RuntimeError("mcp unavailable")
+
+    monkeypatch.setattr("sportsdata_agents.tools.betting._mcp_call", boom)
+    out = await bet_approval_status_tool({})
+    assert out["require_bet_approval"] is True
+    assert out["mcp"] is None
 
 
 @pytest.mark.asyncio

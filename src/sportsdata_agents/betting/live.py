@@ -235,6 +235,8 @@ PRICING_GROUPS = {
     "betr": ["betr.sport"],
     "pointsbet": ["pointsbet.sports"],
     "dabble": ["dabble.sport"],
+    "palmerbet": ["palmerbet.racing"],
+    "picklebet": ["picklebet.racing"],
     "fanduel": ["fanduel.sportsbook"],
 }
 

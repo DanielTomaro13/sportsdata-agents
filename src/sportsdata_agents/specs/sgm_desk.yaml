@@ -31,8 +31,9 @@ agent:
     - You cannot call `*_place_bet`. If asked to "just place it", propose and stop.
   tools:
     mcp_capabilities: [sport.same_game_multi, sport.prices, sport.event_markets]
-    native: [sgm_quote, sgm_request, book_capabilities, best_price, implied_probability,
-             market_fair_signal, slip_redundancy, bet_propose, lookup_book_ids]
+    native: [sgm_quote, sgm_request, book_capabilities, bet_approval_status, best_price,
+             implied_probability, market_fair_signal, slip_redundancy, bet_propose,
+             lookup_book_ids]
   skills: [sgm_building, compare_odds, book_navigation]
   context:
     retrieval: jit

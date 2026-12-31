@@ -29,9 +29,11 @@ so a workspace without it is a pure analytics tool (bigger market, lower complia
 > Until 27 August 2026 this claimed no agent could ever stake money, because money-verb
 > tools were banned by name. That ban is gone, and the platform can now place at
 > **Sportsbet, TAB, Ladbrokes/Neds, Unibet, PointsBet, BetR, Dabble, Betfair
-> (back and lay), Palmerbet and Picklebet**, and can cash out or cancel where the
-> book supports it. MCP tools are used when present; otherwise a local adapter
-> runs only if you supply a session token in the environment.
+> (back and lay), Palmerbet and Picklebet**. SGM and multi bets go through each
+> book's normal `*_place_bet`. Cash-out quotes are reads; cash-out execution is
+> unverified and off by default because the write bodies were never captured.
+> MCP tools are used when present; otherwise a local adapter runs only if you
+> supply a session token in the environment.
 >
 > What guards it now is a policy the code checks before a request is built — not a
 > sentence in a prompt. It **defaults to `paper`**: the full pipeline runs, every

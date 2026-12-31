@@ -14,6 +14,8 @@ agent:
 
     Method:
     - `book_capabilities` for which books can be quoted, placed, or read today.
+    - `bet_approval_status` (and MCP `sportsdata_bet_approval_status` when present)
+      to confirm the approval lock is on. Default is on.
     - Request a fresh price with `sgm_request` (or the book's slip) immediately before
       proposing. A remembered price is not a price.
     - Size is the policy's job. Call `bet_propose` with book, legs, odds and edge.
@@ -29,9 +31,9 @@ agent:
     - Every figure comes from a tool result.
   tools:
     mcp_capabilities: [sport.prices]
-    native: [book_capabilities, sgm_quote, sgm_request, bet_propose, account_balance,
-             open_bets, bet_status, market_fair_signal, best_price, lay_propose,
-             cashout_quote, cashout_propose]
+    native: [book_capabilities, bet_approval_status, sgm_quote, sgm_request, bet_propose,
+             account_balance, open_bets, bet_status, market_fair_signal, best_price,
+             lay_propose, cashout_quote, cashout_propose]
   skills: [bet_placement, sgm_building, compare_odds]
   context:
     retrieval: jit

@@ -34,7 +34,8 @@ pytestmark = pytest.mark.unit
         "unibet_place_bet",
         "pointsbet_place_bet",
         "betfair_place_orders",
-        "pointsbet_cashout_bet",
+        "palmerbet_place_bet",
+        "picklebet_place_bet",
         "betfair_cancel_orders",
         "sportsbook_placeBet",
         "tab_deposit_funds",
@@ -62,6 +63,10 @@ def test_real_money_movers_are_labelled(name: str) -> None:
         "tab_price_slip",
         "unibet_validate_coupon",   # the anonymous pre-placement go/no-go
         "betfair_cashout",          # read-only availability feed
+        "tab_cashout_offers",
+        "betr_cashout_quote",
+        "picklebet_cashout_quote",
+        "sportsdata_bet_approval_status",
         "get_balance",              # Kelly sizing needs a bankroll from somewhere
         "sportsbet_bet_history",    # how a placement is CONFIRMED
     ],
