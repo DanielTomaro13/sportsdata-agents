@@ -13,6 +13,11 @@
 - Betfair LAY and unmatched-order cancel. Cash-out quotes stay reads.
 
 ### Changed
+- `scripts/deploy-site.sh` publishes `site/catalogue.json` and nothing else, and stops if
+  that file lists fewer tools than the live site. It used to copy old pages over the public
+  site. `--dry-run` shows the change without pushing.
+- `site_status` and `site_audit` check the redesigned site: its tool browser, and the
+  provider list in its `catalogue.json`.
 - Cash-out execution is unverified and off by default. The MCP never captured the
   write bodies, and local cash-out adapters carry the same risk. Opt in only with
   `SPORTSDATA_ALLOW_UNVERIFIED_CASHOUT=true`.

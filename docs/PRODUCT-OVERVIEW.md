@@ -194,8 +194,8 @@ webhook events are idempotent (`stripe_events` table); CORS is allow-listed;
 the binary cannot be fetched unpaid (verified: unauth release GET → 404).
 
 **Storefront** (`site/`): `index.html`, `feeds.html` (picker), plus `privacy`, `terms`,
-`refunds` pages. Generated from `sportsdata-agents/site/` and published to the public
-`sportsdata-site` repo (never hand-edit the public repo — it is clobbered on publish).
+`refunds` pages. The live pages are edited in the public `sportsdata-site` repo. This repo
+publishes only the tool list, `site/catalogue.json`, with `scripts/deploy-site.sh`.
 
 ---
 

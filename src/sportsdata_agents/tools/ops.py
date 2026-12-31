@@ -578,7 +578,7 @@ def ops_tools(session_factory: async_sessionmaker[AsyncSession] | None = None) -
 
     async def site_status(args: dict[str, Any]) -> Any:
         """{} → is the public site up and intact: HTTP status, latency, and the
-        structural markers (playback flag, marquee band, demo fallback)."""
+        structural markers (playback flag, tool browser, demo fallback)."""
         import time as _time
 
         import httpx
@@ -600,15 +600,14 @@ def ops_tools(session_factory: async_sessionmaker[AsyncSession] | None = None) -
             "latency_ms": latency_ms,
             "bytes": len(page.content),
             "playback_mode": "window.GATEWAY_URL = null" in html,
-            "has_marquees": 'id="row-sports"' in html,
+            "has_tool_browser": 'id="feeds"' in html,
             "fallback_ok": fallback.status_code == 200,
         }
 
     async def site_audit(args: dict[str, Any]) -> Any:
         """{} → drift between the LIVE site and the data plane: published counters
-        vs the real catalogue, and providers whose name appears nowhere on the
-        page. Display names legitimately differ (entain → Ladbrokes/Neds;
-        fanduel_racing → FanDuel Racing) — judge, don't churn."""
+        vs the real catalogue, and providers missing from the site's
+        catalogue.json, which is what its tool browser shows."""
         import json as _json
 
         import httpx
@@ -619,11 +618,11 @@ def ops_tools(session_factory: async_sessionmaker[AsyncSession] | None = None) -
         url = site_url().rstrip("/")
         try:
             async with httpx.AsyncClient(timeout=20, follow_redirects=True) as client:
-                page = await client.get(url + "/")
+                published = await client.get(url + "/catalogue.json")
                 fallback = await client.get(url + "/demo-fallback.json")
             live_stats = (_json.loads(fallback.text) or {}).get("stats", {})
-            html = page.text.lower()
-        except (httpx.HTTPError, ValueError) as e:
+            listed = {str(p["id"]) for p in _json.loads(published.text)["providers"]}
+        except (httpx.HTTPError, ValueError, KeyError, TypeError) as e:
             return {"ok": False, "error": f"{type(e).__name__}: {e}"}
         async with MCPManager(groups=["*"], command=get_settings().mcp_command) as manager:
             payload = await manager.call_tool("list_available_groups", {})
@@ -635,15 +634,13 @@ def ops_tools(session_factory: async_sessionmaker[AsyncSession] | None = None) -
             "groups": len(available),
             "tools": sum(int(info.get("tools", 0)) for info in available.values()),
         }
-        missing = [p for p in providers if p.replace("_", " ").lower() not in html]
+        missing = [p for p in providers if p not in listed]
         return {
             "ok": True,
             "live_stats": live_stats,
             "catalogue": catalogue,
             "counts_drift": any(live_stats.get(k) != v for k, v in catalogue.items()),
-            "providers_not_on_page": missing,
-            "note": "display names differ legitimately for some providers — "
-                    "verify before proposing a change",
+            "providers_not_listed": missing,
         }
 
     async def site_traffic(args: dict[str, Any]) -> Any:

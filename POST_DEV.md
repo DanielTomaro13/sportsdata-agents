@@ -8,9 +8,9 @@ any order, whenever. (Anything requiring actual code lives in
 ## Accounts & credentials (create once, paste into `.env`, done)
 
 - [ ] **GoatCounter analytics** — the site ships a no-cookie analytics loader that
-  is OFF (`window.ANALYTICS_URL = null` in `site/index.html`). Turn on: create a
+  is OFF (`window.ANALYTICS_URL = null` in the `sportsdata-site` repo's `index.html`). Turn on: create a
   free site at goatcounter.com, set `window.ANALYTICS_URL =
-  "https://YOURCODE.goatcounter.com/count"`, run `scripts/deploy-site.sh`.
+  "https://YOURCODE.goatcounter.com/count"` there and push.
   Real page views then flow into `site_traffic`'s weekly report.
 - [ ] **Discord pushes** — alerts/ops reports are Slack-live, Discord-ready.
   Turn on: create a channel webhook (Channel settings → Integrations →

@@ -1,31 +1,74 @@
 #!/bin/sh
-# Publish site/ to the PUBLIC Pages repo (sportsdata-site). The product repos
-# stay private; only these marketing assets go public. Run after editing site/.
+# Publish the tool catalogue to the public site (sportsdata-ai.com).
 #
-# CAUTION — this OVERWRITES the five files below in the public repo. That repo is
-# now also edited directly (it holds agents.html, engines.html, search.html, the
-# boards and the whole SEO layer, none of which live here), so site/ here must be
-# re-synced FROM it before this runs or those direct edits are silently reverted.
-# That has already happened once: an old copy here still carried retired
-# Base/Plus/Pro packaging copy long after the public site had dropped it.
+#   python3 scripts/gen-catalogue.py       # first, after a sportsdata-mcp release
+#   sh scripts/deploy-site.sh --dry-run    # show what would change, push nothing
+#   sh scripts/deploy-site.sh              # publish it
 #
-#   cp ../sportsdata-site/{index,terms,privacy}.html site/    # before deploying
-set -e
+# The site's pages live in the PUBLIC repo, sportsdata-site, and are edited there. The only
+# thing this repo makes for the site is site/catalogue.json, so that is the only file this
+# script copies. It used to copy index.html, terms.html, privacy.html and the demo recording
+# as well, which put old pages back over newer ones. Do not add them again.
+#
+# It stops if the copy here lists fewer tools or providers than the live site, because that
+# means it is out of date. If a release really did remove some, run it with ALLOW_FEWER=1.
+set -eu
+
+DRY=""
+case "${1:-}" in
+  "") ;;
+  --dry-run) DRY=1 ;;
+  *) echo "usage: sh scripts/deploy-site.sh [--dry-run]" >&2; exit 2 ;;
+esac
+
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+NEW="$REPO_DIR/site/catalogue.json"
 WORK="$(mktemp -d)"
-git clone --depth 1 "https://github.com/DanielTomaro13/sportsdata-site.git" "$WORK"
-cp "$REPO_DIR"/site/index.html "$REPO_DIR"/site/demo-fallback.json "$REPO_DIR"/site/catalogue.json "$REPO_DIR"/site/terms.html "$REPO_DIR"/site/privacy.html "$WORK"/
-# retired pages must vanish from the PUBLIC repo too (it mirrors this dir)
-rm -f "$WORK"/feeds.html "$WORK"/refunds.html "$WORK"/stripe.json "$WORK"/entitlement.json
-# CNAME binds the Pages site to a custom domain (sportsdata-ai.com). Only create site/CNAME
-# AS PART OF the domain cutover (see DOMAIN-CUTOVER.md) — once published, GitHub Pages serves
-# at the custom domain, so don't add it until the DNS records are live.
-[ -f "$REPO_DIR"/site/CNAME ] && cp "$REPO_DIR"/site/CNAME "$WORK"/
-cd "$WORK"
+trap 'rm -rf "$WORK"' EXIT
+
+git clone -q --depth 1 "${SITE_REMOTE:-https://github.com/DanielTomaro13/sportsdata-site.git}" "$WORK/site"
+cd "$WORK/site"
+
+python3 - "$NEW" catalogue.json demo-fallback.json "${ALLOW_FEWER:-}" <<'PY'
+import datetime, json, pathlib, re, sys
+
+new, live, demo, allow = sys.argv[1:5]
+
+
+def count(path):
+    providers = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))["providers"]
+    return len(providers), sum(len(p["tools"]) for p in providers)
+
+
+(np, nt), (lp, lt) = count(new), count(live)
+print(f"live site: {lp} providers, {lt} tools\nthis repo: {np} providers, {nt} tools")
+if (np < lp or nt < lt) and not allow:
+    sys.exit("stopped: the copy here is behind the live site. Run python3 scripts/gen-catalogue.py first.")
+pathlib.Path(live).write_bytes(pathlib.Path(new).read_bytes())
+if (np, nt) != (lp, lt):
+    # the recorded demo carries the same two counts; the rest of that file is left alone
+    path = pathlib.Path(demo)
+    text = path.read_text(encoding="utf-8")
+    for key, value in (("providers", np), ("tools", nt), ("as_of", f'"{datetime.date.today()}"')):
+        text = re.sub(rf'("{key}": )("[^"]*"|\d+)', rf"\g<1>{value}", text, count=1)
+    path.write_text(text, encoding="utf-8")
+PY
+
+# write the new counts into the pages, using the site's own script
+python3 scripts/build_shell.py
+
 git add -A
-git diff --cached --quiet && { echo "site unchanged"; exit 0; }
+if git diff --cached --quiet; then
+  echo "nothing to publish: the live site already has this catalogue"
+  exit 0
+fi
+git --no-pager diff --cached --stat
+if [ -n "$DRY" ]; then
+  echo "dry run: nothing was pushed"
+  exit 0
+fi
 # noreply author: never leak a personal email into the public repo's history
 git -c user.name="DanielTomaro13" -c user.email="DanielTomaro13@users.noreply.github.com" \
-    commit -m "publish site update"
-git push origin main
-echo "published — live at https://danieltomaro13.github.io/sportsdata-site/ in ~a minute"
+    commit -q -m "Update the tool catalogue"
+git push -q origin HEAD:main
+echo "published: https://sportsdata-ai.com in about a minute"

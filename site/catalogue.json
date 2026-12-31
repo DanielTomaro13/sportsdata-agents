@@ -1,6 +1,98 @@
 {
  "providers": [
   {
+   "id": "actionnetwork",
+   "name": "Action Network",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 3,
+   "tools": [
+    {
+     "name": "actionnetwork_books",
+     "desc": "Complete sportsbook id lookup table (~464 books including Consensus=15, Open=30, DraftKings=68, FanDuel=69, BetMGM=75, bet365=79, Caesars=123).",
+     "args": [],
+     "example": "{books:[{id, display_name, abbr, source_name, parent_name, book_parent_id, affiliate_id, odds_display, meta:{states, is_legal, is_preferred, website}}]}  (~464 books; pass numeric ids into bookIds on scoreboard/public_betting)"
+    },
+    {
+     "name": "actionnetwork_public_betting",
+     "desc": "Public betting consensus splits (ticket % and money % on spreads, totals, and moneylines) alongside game odds for one league.",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "bookIds",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "periods",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "week",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "season",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{league:{id, sport, name, description, current_season}, games:[{id, status, start_time, away_team_id, home_team_id, teams:[\u2026], num_bets, markets:{'15':{event:{spread:[{\u2026, bet_info:{tickets:{percent}, money:{percent}}}], moneyline:[\u2026], total:[\u2026]}}}}], market_rules, content_live_count}  \u2014 for league='soccer', 'league' is replaced by 'schedule_info'"
+    },
+    {
+     "name": "actionnetwork_scoreboard",
+     "desc": "League scoreboard with live/scheduled scores and multi-book American odds (spreads, totals, moneylines) across selected sportsbooks.",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "bookIds",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "periods",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "week",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "season",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{league:{id, sport, name, description, current_season, current_season_type}, games:[{id, league_id, status, real_status, status_display, start_time, away_team_id, home_team_id, winning_team_id, league_name, season, week, away_rotation_number, home_rotation_number, teams:[{id, full_name, abbr, \u2026}], markets:{'<bookId>':{event:{spread:[\u2026], moneyline:[\u2026], total:[\u2026]}}}}], market_rules, content_live_cou"
+    }
+   ]
+  },
+  {
    "id": "afl",
    "name": "AFL",
    "kind": "sport",
@@ -770,6 +862,382 @@
       }
      ],
      "example": "{venues:[{id, providerId, name, location, state, timezone, landOwner}]}"
+    }
+   ]
+  },
+  {
+   "id": "americansocceranalysis",
+   "name": "American Soccer Analysis",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 12,
+   "tools": [
+    {
+     "name": "americansocceranalysis_games",
+     "desc": "Match schedule and results for an ASA league season with UTC kickoff timestamp, final scores, expanded_minutes, matchday, knockout flag, status and opaque entity IDs.",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "season_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "game_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "stage_name",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{game_id:'Vj589JGmq8', date_time_utc:'2025-12-06 19:30:00 UTC', home_score:3, away_score:1, home_team_id:'zeQZkL1MKw', away_team_id:'lgpMOvnQzy', referee_id, stadium_id, home_manager_id, away_manager_id, expanded_minutes:102, season_name:'2025', matchday:43, attendance, knockout_game:true, status:'FullTime', last_updated_utc}]  \u2014 ~233 KB for a full 2025 MLS season (540 games). Teams, stadia, mana"
+    },
+    {
+     "name": "americansocceranalysis_goalkeeper_xgoals",
+     "desc": "Goalkeeper post-shot Expected Goals faced (xGoals GK faced) for an ASA league season: shots faced, saves, goals conceded, headed shot share, goals minus xG faced and G/xG ratio.",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "season_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "player_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "minimum_minutes",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "minimum_shots_faced",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "stage_name",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{player_id:'0Oq6woOxQ6', team_id:'mKAqBBmqbg', minutes_played:2251, shots_faced:107, goals_conceded:43, saves:62, share_headed_shots:0.1682, xgoals_gk_faced:40.5192, goals_minus_xgoals_gk:2.4809, goals_divided_by_xgoals_gk:1.0612}]  \u2014 ~16 KB (67 goalkeepers in 2025 MLS). NOTE sign convention: NEGATIVE `goals_minus_xgoals_gk` (and `goals_divided_by_xgoals_gk < 1.0`) indicates better-than-expected"
+    },
+    {
+     "name": "americansocceranalysis_managers",
+     "desc": "Every head coach / manager in an ASA league with its opaque manager_id, manager_name and nationality \u2014 resolves home_manager_id and away_manager_id on game records.",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "[{manager_id:'vzqoKeZqap', manager_name, nationality}]  \u2014 resolves `home_manager_id` and `away_manager_id` from americansocceranalysis_games."
+    },
+    {
+     "name": "americansocceranalysis_player_goals_added",
+     "desc": "Player-level Goals Added (g+) possession-value ratings for an ASA league season, with raw and above-position-average g+ across six action types (Dribbling, Fouling, Interrupting, Passing, Receiving, Shooting).",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "season_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "player_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "minimum_minutes",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "general_position",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "stage_name",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{player_id:'0Oq624oPq6', team_id:'jYQJ19EqGR', general_position:'FB', minutes_played:1634, data:[{action_type:'Dribbling'|'Fouling'|'Interrupting'|'Passing'|'Receiving'|'Shooting', goals_added_raw, goals_added_above_avg, count_actions}]}]  \u2014 LARGE (~571 KB unfiltered, 787 players in 2025 MLS). Pass `minimum_minutes`, `team_id`, or `player_id` to narrow. Sum `goals_added_above_avg` across `data[]`"
+    },
+    {
+     "name": "americansocceranalysis_player_xgoals",
+     "desc": "Outfield player Expected Goals (xG), Expected Assists (xA), post-shot placement (xPlace) and Points Added for an ASA league season \u2014 includes shots, key passes, goals minus xG and xG+xA.",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "season_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "player_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "minimum_minutes",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "minimum_shots",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "general_position",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "stage_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "split_by_teams",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "split_by_seasons",
+       "t": "boolean",
+       "r": false
+      }
+     ],
+     "example": "[{player_id:'0Oq624oPq6', team_id:'jYQJ19EqGR', general_position:'FB', minutes_played:1634, shots:12, shots_on_target:5, goals:3, xgoals:1.1918, xplace:0.3516, goals_minus_xgoals:1.8082, key_passes:8, primary_assists:2, xassists:1.8869, primary_assists_minus_xassists:0.1131, goals_plus_primary_assists:5, xgoals_plus_xassists:3.0787, points_added:1.5481, xpoints_added:0.6115}]  \u2014 ~331 KB unfiltered"
+    },
+    {
+     "name": "americansocceranalysis_player_xpass",
+     "desc": "Player Expected Passing (xPass) model for an ASA league season: attempted passes, actual vs expected completion rate, passes completed over expected (total and per 100), pass distance and touch share.",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "season_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "player_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "minimum_minutes",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "minimum_passes",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "general_position",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "stage_name",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{player_id:'0Oq624oPq6', team_id:'jYQJ19EqGR', general_position:'FB', minutes_played:1634, attempted_passes:793, pass_completion_percentage:0.8235, xpass_completion_percentage:0.8099, passes_completed_over_expected:10.7305, passes_completed_over_expected_p100:1.3532, avg_distance_yds:16.5458, avg_vertical_distance_yds:1.5205, share_team_touches:0.0655, count_games:23}]  \u2014 ~328 KB unfiltered (854"
+    },
+    {
+     "name": "americansocceranalysis_players",
+     "desc": "Player directory for an ASA league: opaque player_id hash, player_name, birth_date, height, weight, nationality and primary_broad_position \u2014 accepts optional player_id or player_name only (season_name/limit return HTTP 500).",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "player_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "player_name",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{player_id:'0Oq624oPq6', player_name, birth_date, height_ft, height_in, weight_lb, nationality, primary_broad_position, primary_general_position, season_name}]  \u2014 resolves the opaque `player_id` hashes returned by xgoals, goals-added and xpass tools. Accepts only `player_id` and `player_name` query filters; passing `season_name` or `limit` triggers HTTP 500."
+    },
+    {
+     "name": "americansocceranalysis_referees",
+     "desc": "Every match referee in an ASA league with its opaque referee_id, referee_name, birth_date and nationality \u2014 resolves referee_id on game records.",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "[{referee_id:'Pk5LRpDQOW', referee_name, birth_date, nationality}]  \u2014 resolves `referee_id` from americansocceranalysis_games."
+    },
+    {
+     "name": "americansocceranalysis_stadia",
+     "desc": "Every stadium in an ASA league with its opaque stadium_id, stadium_name, capacity, year_built and pitch metadata \u2014 resolves stadium_id references on game records.",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "[{stadium_id:'0x5gJZjM7O', stadium_name, capacity, year_built, roof, turf, street, city, province, country, field_x, field_y}]  \u2014 resolves `stadium_id` from americansocceranalysis_games."
+    },
+    {
+     "name": "americansocceranalysis_team_goals_added",
+     "desc": "Team-level Goals Added (g+) possession-value ratings for an ASA league season, split by action type (Passing, Interrupting, Shooting, Receiving, Dribbling, Fouling) for and against.",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "season_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "stage_name",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{team_id:'0KPqjA456v', minutes:3456, data:[{action_type:'Passing'|'Interrupting'|'Shooting'|'Receiving'|'Dribbling'|'Fouling', num_actions_for, goals_added_for, num_actions_against, goals_added_against}]}]  \u2014 ~29 KB (30 clubs in 2025 MLS). Per-action breakdowns live inside the nested `data` array."
+    },
+    {
+     "name": "americansocceranalysis_team_xgoals",
+     "desc": "Team-level Expected Goals (xG) and Expected Points (xPoints) for an ASA league season: shots, goals, xG for/against, xGD, goal difference minus xGD, points and xPoints.",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "season_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "stage_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "start_date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "end_date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "split_by_games",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "split_by_seasons",
+       "t": "boolean",
+       "r": false
+      }
+     ],
+     "example": "[{team_id:'0KPqjA456v', count_games:34, shots_for:524, shots_against:424, goals_for:58, goals_against:61, goal_difference:-3, xgoals_for:64.7256, xgoals_against:54.889, xgoal_difference:9.8365, goal_difference_minus_xgoal_difference:-12.8365, points:41, xpoints:53.305}]  \u2014 ~8.5 KB (30 clubs in 2025 MLS). Resolve `team_id` with americansocceranalysis_teams."
+    },
+    {
+     "name": "americansocceranalysis_teams",
+     "desc": "Every club in an American Soccer Analysis league with its opaque 10-character team_id, full name, short name and 3-letter abbreviation \u2014 call this first to resolve team_id hashes returned by games and analytics tools.",
+     "args": [
+      {
+       "n": "league",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "[{team_id:'0KPqjA456v', team_name:'San Jose Earthquakes', team_short_name:'San Jose', team_abbreviation:'SJE'}]  \u2014 ~3.4 KB (31 teams for MLS). Join `team_id` against games, xgoals, goals-added and xpass responses, which carry IDs without team names."
     }
    ]
   },
@@ -1728,6 +2196,282 @@
       }
      ],
      "example": "{data:[{id, visitor_team_score, home_team_score, season, postseason, status, date, week, home_team, visitor_team}], meta:{next_cursor}}"
+    }
+   ]
+  },
+  {
+   "id": "barttorvik",
+   "name": "BartTorvik T-Rank",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 3,
+   "tools": [
+    {
+     "name": "barttorvik_four_factors",
+     "desc": "All ~365 NCAA D-I men's basketball teams' season Four Factors (eFG%, FTR, OR%/DR%, TO%) and 2P/3P/FT/assist shooting splits, offensive and defensive.",
+     "args": [
+      {
+       "n": "year",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{TeamName, 'eFG%', 'eFG% Def', FTR, 'FTR Def', 'OR%', 'DR%', 'TO%', 'TO% Def.', '3P%', '3pD%', '2p%', '2p%D', 'ft%', 'ft%D', '3P rate', '3P rate D', arate, arateD, Rk, rk}]  (~364-365 rows; ~78 KB CSV parsed to JSON). ALL VALUES ARE STRINGS \u2014 cast before arithmetic. Quirks: upstream repeats `Rk`/`rk` headers after every stat, so DictReader keeps only the last `Rk` (`TO% Def.` rank) and last `rk`"
+    },
+    {
+     "name": "barttorvik_team_results",
+     "desc": "Complete NCAA D-I T-Rank season table (~365 teams): adjusted offensive/defensive efficiency (AdjOE/AdjDE), Barthag power rating, WAB, SOS, tempo, and projected wins/losses.",
+     "args": [
+      {
+       "n": "year",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{rank, team, conf, record, adjoe, 'oe Rank', adjde, 'de Rank', barthag, 'proj. W', 'Proj. L', 'Pro Con W', 'Pro Con L', 'Con Rec.', sos, ncsos, consos, 'Proj. SOS', 'Proj. Noncon SOS', 'Proj. Con SOS', 'elite SOS', 'elite noncon SOS', 'Opp OE', 'Opp DE', 'Con Adj OE', 'Con Adj DE', 'Qual O', 'Qual D', 'Qual Barthag', 'Qual Games', FUN, 'Conf Win%', WAB, 'WAB Rk', 'Fun Rk', adjt, \u2026}]  (~364-365 ro"
+    },
+    {
+     "name": "barttorvik_teamsheets",
+     "desc": "Current-season NCAA Tournament team-sheet ranking matrix for all ~365 D-I teams: NET, resume composite ranks (KPI/SOR/WAB), and predictive quality composite ranks (BPI/KP/T-Rank).",
+     "args": [],
+     "example": "[rows_list, rows_by_team_dict]  (2-element JSON array; ~74 KB). Element [0] is a list of ~365 10-element positional arrays and element [1] is a dict mapping each team name to the exact same 10-element array: [team_name, net_rank, resume_rank_1, resume_rank_2, resume_avg, quality_rank_1, quality_rank_2, quality_rank_3, quality_avg, resume_rank_3], where [4] = mean([2],[3],[9]) (resume avg) and [8]"
+    }
+   ]
+  },
+  {
+   "id": "baseballsavant",
+   "name": "Baseball Savant / MLB Statcast",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 6,
+   "tools": [
+    {
+     "name": "baseballsavant_exit_velo_barrels",
+     "desc": "Statcast batted-ball quality leaderboard: exit velocity (avg/max/EV50), launch angle, sweet-spot%, hard-hit% (95+ mph), barrels, and batted-ball distance.",
+     "args": [
+      {
+       "n": "type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "year",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "min",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "position",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "csv",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{\"last_name, first_name\", player_id, attempts, avg_hit_angle, anglesweetspotpercent, max_hit_speed, avg_hit_speed, ev50, fbld, gb, max_distance, avg_distance, avg_hr_distance, ev95plus, ev95percent, barrels, brl_percent, brl_pa}] (~30 KB for qualified batters). Speeds in mph, angles in degrees, distances in feet, percentages on 0-100 scale. All values are strings."
+    },
+    {
+     "name": "baseballsavant_expected_stats",
+     "desc": "Statcast expected statistics leaderboard (xBA, xSLG, xwOBA, actual rates, and actual-vs-expected diffs) for MLB batters or pitchers across a season.",
+     "args": [
+      {
+       "n": "type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "year",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "min",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "filterType",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "position",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "csv",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{\"last_name, first_name\", player_id, year, pa, bip, ba, est_ba, est_ba_minus_ba_diff, slg, est_slg, est_slg_minus_slg_diff, woba, est_woba, est_woba_minus_woba_diff}] (~35 KB for qualified batters). player_id is the MLBAM personId matching mlb_player. Note: *_minus_*_diff columns hold actual minus expected (ba - est_ba). All values are strings."
+    },
+    {
+     "name": "baseballsavant_outs_above_average",
+     "desc": "Statcast Outs Above Average (OAA) and Fielding Runs Prevented leaderboard with directional range splits (in-front, back, 1B/3B line) and batter-handedness splits.",
+     "args": [
+      {
+       "n": "type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "startYear",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "endYear",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "min",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "pos",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "csv",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{\"last_name, first_name\", player_id, display_team_name, year, primary_pos_formatted, fielding_runs_prevented, outs_above_average, outs_above_average_infront, outs_above_average_lateral_toward3bline, outs_above_average_lateral_toward1bline, outs_above_average_behind, outs_above_average_rhh, outs_above_average_lhh, actual_success_rate_formatted, adj_estimated_success_rate_formatted, \u2026}] (~23 KB). d"
+    },
+    {
+     "name": "baseballsavant_percentile_rankings",
+     "desc": "Statcast 1-100 percentile rankings across expected hitting/pitching, exit velocity, barrel%, whiff%, chase%, sprint speed, arm strength, OAA, and bat speed.",
+     "args": [
+      {
+       "n": "type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "year",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "position",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "csv",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{player_name, player_id, year, xwoba, xba, xslg, xiso, xobp, brl, brl_percent, exit_velocity, max_ev, hard_hit_percent, k_percent, bb_percent, whiff_percent, chase_percent, arm_strength, sprint_speed, oaa, bat_speed, squared_up_rate, swing_length}] (~44 KB for batters; pitcher columns differ). Note first column is player_name (not 'last_name, first_name'), values are 1-100 percentiles (higher = b"
+    },
+    {
+     "name": "baseballsavant_pitch_arsenal",
+     "desc": "Statcast pitch-arsenal stats per (player, pitch_type): run value per 100 pitches, usage%, whiff%, strikeout%, put-away%, hard-hit%, and expected batting metrics.",
+     "args": [
+      {
+       "n": "type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "year",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "min",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "pitchType",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "csv",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{\"last_name, first_name\", player_id, team_name_alt, pitch_type, pitch_name, run_value_per_100, run_value, pitches, pitch_usage, pa, ba, slg, woba, whiff_percent, k_percent, put_away, est_ba, est_slg, est_woba, hard_hit_percent}] (~370 KB / ~2,750 rows at min=10; one row per player-pitch pair). Percentages on 0-100 scale. All values are strings."
+    },
+    {
+     "name": "baseballsavant_sprint_speed",
+     "desc": "Statcast sprint speed leaderboard (ft/sec), home-to-first times (seconds), bolts (30+ ft/sec runs), and competitive running opportunities for MLB players.",
+     "args": [
+      {
+       "n": "year",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "min",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "position",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "csv",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{\"last_name, first_name\", player_id, team_id, team, position, age, competitive_runs, bolts, hp_to_1b, sprint_speed}] (~36 KB, ~560 rows). sprint_speed is feet/second (MLB avg ~27.0; bolts = runs >= 30.0 ft/s); hp_to_1b is seconds; team_id matches mlb_teams. All values are strings."
     }
    ]
   },
@@ -5514,6 +6258,309 @@
    ]
   },
   {
+   "id": "fantasycalc",
+   "name": "FantasyCalc",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 1,
+   "tools": [
+    {
+     "name": "fantasycalc_values",
+     "desc": "Crowdsourced NFL dynasty or redraft player (and rookie pick) trade values from real completed fantasy trades, refreshed every 3 hours, with Sleeper/MFL/ESPN cross-platform player IDs.",
+     "args": [
+      {
+       "n": "isDynasty",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "numQbs",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "numTeams",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "ppr",
+       "t": "number",
+       "r": false
+      },
+      {
+       "n": "tep",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{player:{id, name, mflId, sleeperId, espnId, fleaflickerId, ffpcId, position, maybeTeam, maybeAge, maybeBirthday, maybeHeight, maybeWeight, maybeCollege, maybeYoe, maybeDraftInfo:{year, round, pick}}, value, overallRank, positionRank, trend30Day, redraftValue, combinedValue, redraftDynastyValueDifference, redraftDynastyValuePercDifference, maybeTier, maybeAdp, maybeTradeFrequency, maybeRosterPerc"
+    }
+   ]
+  },
+  {
+   "id": "firecrawl_alexandria",
+   "name": "Firecrawl Alexandria",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": true,
+   "proxied": false,
+   "verified": true,
+   "count": 6,
+   "tools": [
+    {
+     "name": "firecrawl_alexandria_fantasy_projections",
+     "desc": "This week's NFL fantasy projections for one position from StartWho, built from sportsbook player props, with every book's line behind each number. Bills the creditsCost find_tools lists.",
+     "args": [
+      {
+       "n": "tool_provider",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "tool_capability",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "position",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "scoring",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "week",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "origin",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{success, data:{alexandria:[{provider, capability, creditsCost, data:{week, week_label, position, scoring, count, total_count, last_updated, observed_at_ms, source_url, players:[{name, player_id, position, team, opponent, game_kickoff_at, locked, projected_points, vegas_percent, bookmaker_points:[{sportsbook, projected_points, prop_count}], props:[{prop_type, line, odds, ev_value, projected_points"
+    },
+    {
+     "name": "firecrawl_alexandria_find_tools",
+     "desc": "Browse the Firecrawl Alexandria catalogue (sports category by default): providers, their capabilities, each tool's input options and credit cost. Free. Use level=providers to list providers, level=tools with providers=[...] to list their tools, and expand=[\"options\",\"response\"] to read inputs and response fields.",
+     "args": [
+      {
+       "n": "tool_provider",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "tool_capability",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "level",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "categories",
+       "t": "json",
+       "r": false
+      },
+      {
+       "n": "providers",
+       "t": "json",
+       "r": false
+      },
+      {
+       "n": "capabilities",
+       "t": "json",
+       "r": false
+      },
+      {
+       "n": "expand",
+       "t": "json",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "origin",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{success, data:{alexandria:[{provider:'firecrawl', capability:'find-tools', creditsCost:0, data:{level, total, items:[{provider, capability, name, description, creditsCost, options:[{name, type, about, required, oneOf, min, max}], response:{about, key, fields}, execute:{provider, capability}, next}], next}}]}}  (level=providers items: {provider, name, description, toolCount, next})"
+    },
+    {
+     "name": "firecrawl_alexandria_nfl_injury_report",
+     "desc": "Official NFL.com injury and practice report for one week: per-day practice participation (FULL/LIMITED/DIDNOT) and game status (OUT/DOUBTFUL/QUESTIONABLE), league-wide or for one club. League-wide is ~350 rows, so pass team when you can. Bills the creditsCost find_tools lists.",
+     "args": [
+      {
+       "n": "tool_provider",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "tool_capability",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "week",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "season",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "season_type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "origin",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{success, data:{alexandria:[{provider, capability, creditsCost, data:{count, season, season_type, week, weeks_available, team, report_date, source_url, observed_at_ms, reports:[{player:{id, display_name, first_name, last_name, position, gsis_id}, team:{abbreviation, full_name, id}, injuries, injury_status, practice_status, practice_injuries, practice_days:[{date, status}], report_date, season, sea"
+    },
+    {
+     "name": "firecrawl_alexandria_run",
+     "desc": "Run any Firecrawl Alexandria tool by provider and capability (from firecrawl_alexandria_search or firecrawl_alexandria_find_tools), with its options. Bills the tool's creditsCost, which find_tools shows before the call.",
+     "args": [
+      {
+       "n": "provider",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "capability",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "options",
+       "t": "json",
+       "r": false
+      },
+      {
+       "n": "origin",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{success, scrape_id, data:{alexandria:[{provider, capability, creditsCost, data:{\u2026tool payload\u2026}, records, upstreamStatus}], creditsCost}}"
+    },
+    {
+     "name": "firecrawl_alexandria_search",
+     "desc": "Find Firecrawl Alexandria data tools for a question, e.g. 'NFL injury report' or 'fantasy football rankings'. Free. Returns provider + capability pairs to pass to firecrawl_alexandria_find_tools or firecrawl_alexandria_run. Pick by provider and capability, not by position in the list.",
+     "args": [
+      {
+       "n": "query",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "sources",
+       "t": "json",
+       "r": false
+      },
+      {
+       "n": "origin",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{success, data:{tools:[{provider, capability, description}]}, creditsUsed (0), id, warning?}  (a short list with a warning is worth one retry)"
+    },
+    {
+     "name": "firecrawl_alexandria_statcast_leaderboard",
+     "desc": "One MLB Baseball Savant Statcast leaderboard for a season: expected stats (xBA/xSLG/xwOBA), exit velocity and barrels, sprint speed, outs above average or pitch arsenals. player_id is the MLBAM id the mlb provider uses. Bills the creditsCost find_tools lists.",
+     "args": [
+      {
+       "n": "tool_provider",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "tool_capability",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "board",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "season",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "player_type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "min",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "cursor",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "origin",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{success, data:{alexandria:[{provider, capability, creditsCost, data:{board, season, player_type, min, columns, count, total, next_cursor, source_url, rows:[{player_id, name, metrics:{\u2026one key per column\u2026}}]}}]}}"
+    }
+   ]
+  },
+  {
    "id": "footballdataorg",
    "name": "football-data.org",
    "kind": "sport",
@@ -7320,6 +8367,565 @@
    ]
   },
   {
+   "id": "lolesports",
+   "name": "LoL Esports",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 6,
+   "tools": [
+    {
+     "name": "lolesports_leagues",
+     "desc": "All official League of Legends esports leagues (Worlds, MSI, LEC, LCS, LCK, LPL and regional circuits) with leagueId, slug and region.",
+     "args": [
+      {
+       "n": "hl",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{data:{leagues:[{id, slug, name, region, image, priority, displayPriority:{position, status}}]}}  \u2014 `id` is the 18-digit string leagueId (e.g. '98767991302996019' for LEC, '98767975604431411' for Worlds) needed by lolesports_tournaments and lolesports_schedule"
+    },
+    {
+     "name": "lolesports_live",
+     "desc": "Official LoL Esports matches currently in progress worldwide, with live series state and broadcast streams (empty list between broadcasts).",
+     "args": [
+      {
+       "n": "hl",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{data:{schedule:{events:[{id, startTime, state:'inProgress', type, blockName, league:{id, slug, name, image}, match:{id, teams:[{name, code, result:{outcome, gameWins}}], strategy:{type, count}}, streams:[\u2026]}]}}}  \u2014 returns `events: []` cleanly when no match is live"
+    },
+    {
+     "name": "lolesports_schedule",
+     "desc": "Scheduled, live and completed LoL Esports matches with series scores, team records, block names and opaque pagination cursors.",
+     "args": [
+      {
+       "n": "leagueId",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "pageToken",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "hl",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{data:{schedule:{pages:{older, newer}, events:[{startTime, state:'completed'|'inProgress'|'unstarted', type:'match'|'show', blockName, league:{name, slug}, match:{id, flags, teams:[{name, code, image, result:{outcome, gameWins}, record:{wins, losses}}], strategy:{type, count}}}]}}}"
+    },
+    {
+     "name": "lolesports_standings",
+     "desc": "Stage-by-stage standings, group rankings and bracket matches for one LoL Esports tournament split or international event.",
+     "args": [
+      {
+       "n": "tournamentId",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "hl",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{data:{standings:[{stages:[{id, name, type, slug, sections:[{name, matches:[{id, state, previousMatchIds, flags, teams:[{id, slug, name, code, image, result:{outcome, gameWins}}]}], rankings:[{ordinal, teams:[{id, slug, name, code, record:{wins, losses}}]}]}]}]}]}}  \u2014 nested under `data.standings[].stages[].sections[]`"
+    },
+    {
+     "name": "lolesports_teams",
+     "desc": "Professional LoL Esports teams with rosters, codes, homeLeague and status. LARGE (~1.5 MB) unless filtered with the `id` team slug param.",
+     "args": [
+      {
+       "n": "id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "hl",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{data:{teams:[{id, slug, name, code, image, alternativeImage, backgroundImage, status:'active'|'archived', homeLeague:{name, region}, players:[{id, summonerName, firstName, lastName, image, role}]}]}}  \u2014 ~1.5 MB unfiltered (includes archived & TBD placeholders); pass `id` slug to keep responses compact"
+    },
+    {
+     "name": "lolesports_tournaments",
+     "desc": "All tournament splits and championships belonging to one league, returning tournamentId, slug, startDate and endDate.",
+     "args": [
+      {
+       "n": "leagueId",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "hl",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{data:{leagues:[{tournaments:[{id, slug, startDate, endDate}]}]}}  \u2014 note the single-element `leagues[]` wrapper; pass `tournaments[].id` as `tournamentId` to lolesports_standings"
+    }
+   ]
+  },
+  {
+   "id": "manifold",
+   "name": "Manifold Markets",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 7,
+   "tools": [
+    {
+     "name": "manifold_bets",
+     "desc": "Public bet tape (and tick-level probability history via probBefore/probAfter) across Manifold, optionally filtered to one market id, slug, user or time window.",
+     "args": [
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "contractId",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "contractSlug",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "userId",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "username",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "before",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "beforeTime",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "afterTime",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "order",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{id, contractId, userId, amount, shares, outcome, answerId, probBefore, probAfter, limitProb, isFilled, isCancelled, isApi, fees:{creatorFee, platformFee, liquidityFee}, fills:[\u2026], betGroupId, loanAmount, visibility, createdTime, expiresAt}]  (top-level array; amount=0 with isFilled=false marks an unfilled limit order; timestamps in Unix ms)"
+    },
+    {
+     "name": "manifold_groups",
+     "desc": "Public Manifold topic groups (tags/categories) ordered newest first \u2014 supplies group ids and slugs for filtering manifold_markets and manifold_search_markets.",
+     "args": [
+      {
+       "n": "beforeTime",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "availableToUserId",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{id, slug, name, about, creatorId, createdTime, totalMembers, privacyStatus, importanceScore}]  (top-level array; up to 500 groups per page, ~335 KB)"
+    },
+    {
+     "name": "manifold_market",
+     "desc": "Full detail for one Manifold market by id \u2014 question, description, resolution rules, current probability, pool, group slugs and multiple-choice answers.",
+     "args": [
+      {
+       "n": "marketId",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "{id, creatorId, creatorUsername, creatorName, createdTime, closeTime, question, slug, url, description, textDescription, groupSlugs:[\u2026], pool, probability, p, totalLiquidity, outcomeType, mechanism, volume, volume24Hours, isResolved, resolution, uniqueBettorCount, answers?:[{id, text, probability, pool, volume}]}"
+    },
+    {
+     "name": "manifold_market_by_slug",
+     "desc": "Full detail for one Manifold market addressed by its URL slug instead of its alphanumeric market id \u2014 identical schema to manifold_market.",
+     "args": [
+      {
+       "n": "slug",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "{id, creatorId, creatorUsername, creatorName, createdTime, closeTime, question, slug, url, description, textDescription, groupSlugs:[\u2026], pool, probability, p, totalLiquidity, outcomeType, mechanism, volume, volume24Hours, isResolved, resolution, uniqueBettorCount, answers?:[\u2026]}"
+    },
+    {
+     "name": "manifold_markets",
+     "desc": "Catalogue of Manifold prediction markets with current probability, liquidity and volume \u2014 filter by creator or topic group, paginate via before.",
+     "args": [
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "sort",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "order",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "before",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "userId",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "groupId",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{id, creatorId, creatorUsername, creatorName, createdTime, closeTime, question, slug, url, pool, probability, p, totalLiquidity, outcomeType, mechanism, volume, volume24Hours, isResolved, uniqueBettorCount}]  (top-level array; timestamps are Unix ms; probability and pool are present on BINARY markets only)"
+    },
+    {
+     "name": "manifold_positions",
+     "desc": "Top (and optionally bottom) holder positions on one Manifold market \u2014 shares held, mana invested, payout, profit and profit percentage per trader.",
+     "args": [
+      {
+       "n": "marketId",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "order",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "top",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "bottom",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "userId",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{userId, contractId, answerId, hasShares, hasYesShares, hasNoShares, totalShares:{YES, NO}, maxSharesOutcome, invested, totalAmountInvested, totalAmountSold, totalSpent:{YES, NO}, payout, profit, profitPercent, loan, marginLoan, lastProb, lastBetTime}]  (top-level array)"
+    },
+    {
+     "name": "manifold_search_markets",
+     "desc": "Search and rank Manifold markets by keyword, topic slug, lifecycle state, contract type and activity metrics such as 24-hour volume or liquidity.",
+     "args": [
+      {
+       "n": "term",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "sort",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "filter",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "contractType",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "topicSlug",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "creatorId",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "[{id, creatorId, creatorUsername, creatorName, createdTime, closeTime, question, slug, url, totalLiquidity, outcomeType, mechanism, volume, volume24Hours, isResolved, uniqueBettorCount, lastUpdatedTime, lastBetTime, token, probability?}]  (top-level array; probability is only set on BINARY markets \u2014 call manifold_market for MULTIPLE_CHOICE answers)"
+    }
+   ]
+  },
+  {
+   "id": "matchbook",
+   "name": "Matchbook Exchange",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 6,
+   "tools": [
+    {
+     "name": "matchbook_event",
+     "desc": "Single Matchbook event by id with schedule, live/in-running flags, volume, meta-tags, and embedded markets with optional back/lay prices.",
+     "args": [
+      {
+       "n": "event_id",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "exchange_type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "odds_type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "include_prices",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "price_depth",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{id, name, sport-id, start, in-running-flag, allow-live-betting, category-id:[\u2026], status, volume, meta-tags:[\u2026], trendable, markets:[{id, event-id, name, product:'EXCHANGE', start, status, live, market-type, type, in-running-flag, allow-live-betting, volume, number-of-winners, runners:[\u2026]}]}"
+    },
+    {
+     "name": "matchbook_event_markets",
+     "desc": "Paginated list of markets and runner back/lay price ladders for one Matchbook event.",
+     "args": [
+      {
+       "n": "event_id",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "per_page",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "states",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "exchange_type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "odds_type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "include_prices",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "price_depth",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{offset, per-page, total, markets:[{id, event-id, name, product:'EXCHANGE', start, status, live, market-type, type, in-running-flag, allow-live-betting, volume, number-of-winners, runners:[{id, market-id, event-id, event-participant-id, name, status, withdrawn, volume, last-price-update-time, prices:[{available-amount, currency, odds-type, odds, decimal-odds, side:'back'|'lay', exchange-type}]}]}]"
+    },
+    {
+     "name": "matchbook_events",
+     "desc": "Paginated Matchbook exchange events with start time, in-running flags, volume, and embedded markets with optional back/lay price ladders.",
+     "args": [
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "per_page",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "sport_ids",
+       "t": "string_csv",
+       "r": false
+      },
+      {
+       "n": "category_ids",
+       "t": "string_csv",
+       "r": false
+      },
+      {
+       "n": "tag_url_names",
+       "t": "string_csv",
+       "r": false
+      },
+      {
+       "n": "states",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "exchange_type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "odds_type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "include_prices",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "price_depth",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{offset, per-page, total, events:[{id, name, sport-id, start, in-running-flag, allow-live-betting, category-id:[\u2026], status, volume, meta-tags:[\u2026], trendable, markets:[{id, event-id, name, product:'EXCHANGE', start, status, live, market-type, type, volume, number-of-winners, runners:[\u2026]}]}]}"
+    },
+    {
+     "name": "matchbook_market",
+     "desc": "Single Matchbook market by event and market id with every runner's back/lay exchange order-book depth, liquidity, and matched volume.",
+     "args": [
+      {
+       "n": "event_id",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "market_id",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "exchange_type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "odds_type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "include_prices",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "price_depth",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{id, event-id, name, product:'EXCHANGE', start, status, live, market-type, type, in-running-flag, allow-live-betting, volume, number-of-winners, runners:[{id, market-id, event-id, event-participant-id, name, status, withdrawn, volume, last-price-update-time, prices:[{available-amount, currency, odds-type, odds, decimal-odds, side:'back'|'lay', exchange-type}]}]}  \u2014 each runner's `prices[]` mixes `"
+    },
+    {
+     "name": "matchbook_navigation",
+     "desc": "Hierarchical Matchbook navigation tree mapping sports down to countries, competitions, and outright tag categories.",
+     "args": [
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "per_page",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "[{tree-id, id, url-name, name, meta-tags:[{id, type:'SPORT'|'COMPETITION'|'COUNTRY'|'OTHER', url-name, name, meta-tags:[\u2026]}]}]  (top-level array) \u2014 use `id` in `category_ids` or `url-name` in `tag_url_names` on matchbook_events"
+    },
+    {
+     "name": "matchbook_sports",
+     "desc": "Paginated Matchbook sports catalogue (id, name, url-name) \u2014 use the returned sport ids to filter matchbook_events.",
+     "args": [
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "per_page",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "order",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "status",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{total, per-page, offset, sports:[{id, name, type:'SPORT', url-name}]}  \u2014 feed `id` into matchbook_events `sport_ids` (e.g. 1 American Football, 3 Baseball, 15 Soccer, 112 Australian Rules)"
+    }
+   ]
+  },
+  {
    "id": "mlb",
    "name": "MLB",
    "kind": "sport",
@@ -8696,6 +10302,86 @@
    ]
   },
   {
+   "id": "moneypuck",
+   "name": "MoneyPuck",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 4,
+   "tools": [
+    {
+     "name": "moneypuck_goalies",
+     "desc": "NHL goalie MoneyPuck season summary (~93 KB, ~490 rows): expected goals vs goals allowed (GSAx), low/medium/high-danger shots and xG, rebounds, and freezes by situation.",
+     "args": [
+      {
+       "n": "season",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "game_type",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{playerId, season, name, team, position:'G', situation:'all'|'5on5'|'5on4'|'4on5'|'other', games_played, icetime, xGoals, goals, unblocked_shot_attempts, xRebounds, rebounds, xFreeze, freeze, xOnGoal, ongoal, flurryAdjustedxGoals, lowDangerShots, mediumDangerShots, highDangerShots, lowDangerxGoals, mediumDangerxGoals, highDangerxGoals, \u2026}] (~93 KB, ~490 rows; 5 situation rows per goalie). playerI"
+    },
+    {
+     "name": "moneypuck_lines",
+     "desc": "NHL forward-line and defensive-pair MoneyPuck season summary (LARGE: ~1.6 MB, ~3,000 rows): xGoals%, Corsi%, Fenwick%, and shot/goal totals for player combinations by situation.",
+     "args": [
+      {
+       "n": "season",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "game_type",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "LARGE (~1.6 MB, ~3,000 rows for regular season): [{lineId, season, name:'Donato-Bedard-Mikheyev', team, position:'line'|'pairing', situation:'all'|'5on5'|'5on4'|'4on5'|'other', games_played, icetime, iceTimeRank, xGoalsPercentage, corsiPercentage, fenwickPercentage, xOnGoalFor, xGoalsFor, flurryAdjustedxGoalsFor, scoreVenueAdjustedxGoalsFor, shotsOnGoalFor, shotAttemptsFor, goalsFor, \u2026and *Against"
+    },
+    {
+     "name": "moneypuck_skaters",
+     "desc": "NHL skater MoneyPuck season summary (LARGE: ~3.4 MB, ~4,700 rows): Game Score, on-ice/off-ice xG%, Corsi%, Fenwick%, and individual (I_F_*) expected goals and scoring by situation.",
+     "args": [
+      {
+       "n": "season",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "game_type",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "LARGE (~3.4 MB, ~4,700 rows for regular season): [{playerId, season, name, team, position:'C'|'L'|'R'|'D', situation:'all'|'5on5'|'5on4'|'4on5'|'other', games_played, icetime, shifts, gameScore, onIce_xGoalsPercentage, offIce_xGoalsPercentage, onIce_corsiPercentage, offIce_corsiPercentage, onIce_fenwickPercentage, offIce_fenwickPercentage, iceTimeRank, I_F_xOnGoal, I_F_xGoals, I_F_goals, \u2026}] (5 si"
+    },
+    {
+     "name": "moneypuck_teams",
+     "desc": "NHL team-level MoneyPuck season summary (~100 KB, 160 rows): expected goals (xG%), Corsi%, Fenwick%, adjusted xG, shots, and goals for/against across 5 situations.",
+     "args": [
+      {
+       "n": "season",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "game_type",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{team, season, name, position:'Team Level', situation:'all'|'5on5'|'5on4'|'4on5'|'other', games_played, xGoalsPercentage, corsiPercentage, fenwickPercentage, iceTime, xOnGoalFor, xGoalsFor, flurryAdjustedxGoalsFor, scoreVenueAdjustedxGoalsFor, shotsOnGoalFor, shotAttemptsFor, goalsFor, \u2026and matching *Against columns}] (~100 KB, 160 rows = 32 teams \u00d7 5 situations). Filter on situation first; iceTi"
+    }
+   ]
+  },
+  {
    "id": "motogp",
    "name": "MotoGP",
    "kind": "sport",
@@ -9924,7 +11610,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 14,
+   "count": 16,
    "tools": [
     {
      "name": "nbl_ladder",
@@ -9944,6 +11630,18 @@
      "example": "{type, count, data:[{id, position, played, won, lost, points_percentage, win_percentage, points_for, points_against, last_5, streak, team}]}"
     },
     {
+     "name": "nbl_match_boxscore",
+     "desc": "One game's box score: final score, every player's line (minutes, points, rebounds, assists, shooting splits including four-pointers, +/-, efficiency) and team totals by quarter. Get the match id from nbl_schedule (data[].id).",
+     "args": [
+      {
+       "n": "matchId",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "{type, count, data:[{id, match_title, start_time, status, home_score, away_score, venue:{name}, home_team:{id, name, team_code}, away_team:{\u2026}, boxscore_field_mapping:{points:'PTS', \u2026}, player_match_statistics:[{player:{full_name, jersey_number, playing_position}, team:{team_code}, period:'0', starter, participated, minutes:'24:30', points, rebounds, assists, \u2026}], team_match_statistics:[{team:{tea"
+    },
+    {
      "name": "nbl_match_outcomes",
      "desc": "Per-team match outcomes (results) for a season \u2014 win/loss rows by team, for head-to-head and form analysis.",
      "args": [
@@ -9959,6 +11657,18 @@
       }
      ],
      "example": "{type, count, data:[{team, \u2026per-match outcome rows}]}"
+    },
+    {
+     "name": "nbl_match_playbyplay",
+     "desc": "One game's full play-by-play: every event with period, game clock, shot clock, type, the player, success on shots, shot coordinates and the running score. Large: ~1,000 events for a game. Get the match id from nbl_schedule (data[].id).",
+     "args": [
+      {
+       "n": "matchId",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "{type, count, data:[{id, match_title, status, home_score, away_score, home_team:{name, team_code}, away_team:{\u2026}, play_by_play:[{action_id, period, period_type, clock:'02:12', shot_clock, action_type:'2pt'|'3pt'|'freeThrow'|'rebound'|'foul'|'substitution'|'possession'|\u2026, readable_action_type:'2-Point Shot - Driving Layup', success, score_1, score_2, coordinates:{x, y}, team:{team_code}, player:{fu"
     },
     {
      "name": "nbl_news",
@@ -10032,7 +11742,7 @@
     },
     {
      "name": "nbl_schedule",
-     "desc": "Every match for one season \u2014 each with start_time, round, match_status (complete/upcoming/live), home/away scores, attendance, match_slug/title, a play_by_play flag, the Genius external_id, and full home_team/away_team objects (name, team_code, logos, colours). `seasonType=all` for the whole season.",
+     "desc": "Every match for one season: start_time, round, status, home/away scores, attendance, venue, match_slug/title, and home_team/away_team (id, name, team_code, logo, colour). `id` is the match id for nbl_match_boxscore and nbl_match_playbyplay. Rows are NOT in date order, so sort by start_time. `seasonType=all` for the whole season.",
      "args": [
       {
        "n": "year",
@@ -10043,9 +11753,19 @@
        "n": "seasonType",
        "t": "string",
        "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
       }
      ],
-     "example": "{type, count, data:[{id, external_id, start_time, round, match_status, home_score, away_score, attendance, match_slug, match_title, play_by_play, home_team:{id, name, team_code, team_logo, color_primary}, away_team:{\u2026}}]}"
+     "example": "{type, count, data:[{id, external_id, start_time, round, match_type, status:'SCHEDULED'|'CONFIRMED'|'DRAFT', match_status:'scheduled'|'complete'|'draft', home_score, away_score, attendance, match_slug, match_title, play_by_play, venue:{name}, home_team:{id, name, team_code, team_logo, color_primary}, away_team:{\u2026}}]}  \u2014 a finished game is status CONFIRMED / match_status complete. `play_by_play` is"
     },
     {
      "name": "nbl_season_current",
@@ -10194,6 +11914,114 @@
       }
      ],
      "example": "{sport, title, updated, page, pages, data:[{conference:'ACC', standings:[{School, 'Conference W', 'Conference L', 'Overall W', 'Overall L', 'Overall PF', 'Overall PA', 'Overall HOME', 'Overall AWAY', 'Overall STREAK'}]}]}  \u2014 GROUPED BY CONFERENCE: data[] is one entry per conference, each holding its own `standings` list. The inner column names are human-readable strings WITH SPACES and vary by spo"
+    }
+   ]
+  },
+  {
+   "id": "nfelo",
+   "name": "nfelo",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 3,
+   "tools": [
+    {
+     "name": "nfelo_elo_snapshot",
+     "desc": "Current NFL week Elo power ratings for all 32 teams: base team nfelo, quarterback adjustment (qb_adj), combined nfelo rating, and neutral-field points versus average.",
+     "args": [],
+     "example": "[{'': '0', season, week, team, nfelo_base, qb_adj, nfelo, pts_vs_avg}]  (32 rows, ~3 KB; one row per NFL team). Leading unnamed pandas index column decodes under key '' (empty string) \u2014 ignore it. `nfelo = nfelo_base + qb_adj`; `pts_vs_avg` is expected neutral-field point margin vs a league-average team. ALL VALUES ARE STRINGS."
+    },
+    {
+     "name": "nfelo_games",
+     "desc": "Historical NFL game-level Elo ratings since 2009: starting team Elos, situational modifiers (HFA, bye, division, surface, travel, 538 QB), model open/close spreads, and cover probabilities.",
+     "args": [],
+     "example": "[{'': '0', game_id:'2009_01_TEN_PIT', starting_nfelo_home, starting_nfelo_away, hfa_mod, home_bye_mod, away_bye_mod, div_game_mod, dif_surface_mod, home_time_advantage_mod, home_538_qb_adj, away_538_qb_adj, home_net_qb_mod, home_net_bye_mod, nfelo_dif_base, nfelo_dif_open, nfelo_dif_close, nfelo_home_line_open, nfelo_home_line_close, nfelo_home_probability_close, nfelo_home_probability_open, nfelo"
+    },
+    {
+     "name": "nfelo_predictions",
+     "desc": "Current NFL week game projections from the nfelo model: projected home spread, projected home win probability, projected winner, and winner win probability.",
+     "args": [],
+     "example": "[{home_team, away_team, nfelo_projected_home_spread, nfelo_projected_home_win_probability, projected_winner, projected_winner_probability}]  (~16 rows, <1 KB; current week's NFL slate). Standard sportsbook spread sign: NEGATIVE `nfelo_projected_home_spread` means the HOME team is favoured (e.g. '-12.0' with home win probability '0.862'). No leading unnamed '' column. ALL VALUES ARE STRINGS."
+    }
+   ]
+  },
+  {
+   "id": "nflverse",
+   "name": "nflverse",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 8,
+   "tools": [
+    {
+     "name": "nflverse_combine",
+     "desc": "Historical NFL Scouting Combine measurables and athletic testing results (height, weight, 40-yard dash, bench, vertical, broad jump, cone, shuttle) since 2000.",
+     "args": [],
+     "example": "[{season, draft_year, draft_team, draft_round, draft_ovr, pfr_id, cfb_id, player_name, pos, school, ht, wt, forty, bench, vertical, broad_jump, cone, shuttle}]  (~8,968 rows, ~894 KB; from 2000 onward). `ht` is feet-inches text ('6-4'), `wt` is pounds, `forty`/`cone`/`shuttle` are seconds, `vertical`/`broad_jump` are inches. Blank strings mean untested or undrafted. ALL VALUES ARE STRINGS."
+    },
+    {
+     "name": "nflverse_depth_charts",
+     "desc": "Weekly NFL team depth charts for one season: club_code, week, formation (Offense/Defense/Special Teams), depth_team rank (1=starter, 2=backup), position, and GSIS ID.",
+     "args": [
+      {
+       "n": "season",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{season, club_code, week, game_type, depth_team, last_name, first_name, football_name, formation, gsis_id, jersey_number, position, elias_id, depth_position, full_name}]  (~37,779 rows, ~3.4 MB for 2024). Team abbreviation column is `club_code` (not `team`); `depth_team` is '1'/'2'/'3' string. ALL VALUES ARE STRINGS."
+    },
+    {
+     "name": "nflverse_draft_picks",
+     "desc": "Historical NFL Draft picks since 1980 with college, Pro Football Reference Approximate Value (w_av/car_av/dr_av), Hall of Fame, Pro Bowl, All-Pro, and career stat totals.",
+     "args": [],
+     "example": "[{season, round, pick, team, gsis_id, pfr_player_id, cfb_player_id, pfr_player_name, hof, position, category, side, college, age, to, allpro, probowls, seasons_started, w_av, car_av, dr_av, games, pass_completions, pass_attempts, pass_yards, pass_tds, pass_ints, rush_atts, rush_yards, rush_tds, receptions, rec_yards, rec_tds, def_solo_tackles, def_ints, def_sacks}]  (~12,927 rows, ~1.66 MB; since"
+    },
+    {
+     "name": "nflverse_games",
+     "desc": "Every NFL regular-season and playoff game since 1999 with final scores, closing spread/total/moneylines, rest days, weather, roof/surface, starting QBs, coaches, and referee.",
+     "args": [],
+     "example": "[{game_id:'1999_01_MIN_ATL', season, game_type:'REG'|'WC'|'DIV'|'CON'|'SB', week, gameday:'YYYY-MM-DD', weekday, gametime, away_team, away_score, home_team, home_score, location, result, total, overtime, old_game_id, gsis, nfl_detail_id, pfr, pff, espn, ftn, away_rest, home_rest, away_moneyline, home_moneyline, spread_line, away_spread_odds, home_spread_odds, total_line, under_odds, over_odds, div"
+    },
+    {
+     "name": "nflverse_injuries",
+     "desc": "Weekly official NFL injury reports for one season: game designation (Out/Doubtful/Questionable), primary and secondary injury, practice participation status, and update timestamps.",
+     "args": [
+      {
+       "n": "season",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{season, game_type, team, week, gsis_id, position, full_name, first_name, last_name, report_primary_injury, report_secondary_injury, report_status, practice_primary_injury, practice_secondary_injury, practice_status, date_modified}]  (~6,263 rows, ~817 KB for 2024). `report_status` is 'Out'|'Doubtful'|'Questionable'|''; `practice_status` records DNP/Limited/Full participation. ALL VALUES ARE STRI"
+    },
+    {
+     "name": "nflverse_rosters",
+     "desc": "League-wide NFL seasonal rosters for one season with bio, draft info, roster status, and 10+ cross-provider player IDs (GSIS, ESPN, Sleeper, Yahoo, PFR, PFF, Sportradar).",
+     "args": [
+      {
+       "n": "season",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{season, team, position, depth_chart_position, jersey_number, status, full_name, first_name, last_name, birth_date, height, weight, college, gsis_id, espn_id, sportradar_id, yahoo_id, rotowire_id, pff_id, pfr_id, fantasy_data_id, sleeper_id, years_exp, headshot_url, ngs_position, week, game_type, status_description_abbr, football_name, esb_id, gsis_it_id, smart_id, entry_year, rookie_year, draft_"
+    },
+    {
+     "name": "nflverse_teams",
+     "desc": "NFL team metadata and cross-provider ID crosswalk (NFL, ESPN, PFR, PFF, Football Outsiders, SBR, DraftKings) per season from 2002 onward.",
+     "args": [],
+     "example": "[{season, team, nfl, nfl_team_id, espn, pfr, pff, pfflabel, fo, full, location, short_location, nickname, hyphenated, sbr, sbr_wins, sbr_name, draft_kings}]  (~800 rows, ~91 KB; one row per team-season since 2002, tracking relocations such as STL\u2192LA, SD\u2192LAC, OAK\u2192LV). ALL VALUES ARE STRINGS."
+    },
+    {
+     "name": "nflverse_trades",
+     "desc": "NFL player and draft-pick trade ledger since 2002: trade_id, date, teams exchanging assets, conditional flag, draft-pick details, and PFR player IDs.",
+     "args": [],
+     "example": "[{trade_id, season, trade_date, gave, received, pick_season, pick_round, pick_number, conditional, pfr_id, pfr_name}]  (~4,975 rows, ~287 KB; one row per asset leg, grouped by `trade_id`). Player legs populate `pfr_id`/`pfr_name`; pick legs populate `pick_season`/`pick_round`/`pick_number`. ALL VALUES ARE STRINGS."
     }
    ]
   },
@@ -11274,6 +13102,174 @@
    ]
   },
   {
+   "id": "openwec",
+   "name": "OpenWEC",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 9,
+   "tools": [
+    {
+     "name": "openwec_drivers_search",
+     "desc": "Search endurance racing drivers by name substring, returning driver id, first/last name, nationality and FIA/IMSA driver categorisation rating.",
+     "args": [
+      {
+       "n": "name",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "[{id, first_name, last_name, country, imsa_driver_rating}]  (top-level array)"
+    },
+    {
+     "name": "openwec_events",
+     "desc": "Race calendar (rounds/events) for one endurance series season, returning round number, event name, raw_id and integer `event_id`.",
+     "args": [
+      {
+       "n": "series_key",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "year",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{id, raw_id, name, round}]  (top-level array, e.g. {id:102, raw_id:'01_LOSAIL', name:'LOSAIL', round:1} \u2014 pass `id` as `event_id` to openwec_sessions)"
+    },
+    {
+     "name": "openwec_seasons",
+     "desc": "All historical and current seasons available for an endurance racing series, returning season year, raw_id and label.",
+     "args": [
+      {
+       "n": "series_key",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "[{id, raw_id, year, label}]  (top-level array, e.g. {id:1, raw_id:'02_2012', year:2012, label:'2012'} \u2014 pass `year` to openwec_events)"
+    },
+    {
+     "name": "openwec_series",
+     "desc": "All endurance racing championships covered by OpenWEC (WEC, IMSA, ELMS, ALMS, LMC) with series key and display name \u2014 start here.",
+     "args": [],
+     "example": "[{id, key, name}]  (top-level array of 5 series: WEC, IMSA, ELMS, ALMS, LMC \u2014 pass `key` as `series_key` to openwec_seasons and openwec_events)"
+    },
+    {
+     "name": "openwec_session_gaps",
+     "desc": "Lap-by-lap timing and cumulative elapsed time per car in seconds across an endurance session (`lap_time_s`, `cumulative_s`).",
+     "args": [
+      {
+       "n": "session_id",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{lap_number, car_number, car_class, lap_time_s, cumulative_s}]  (top-level array \u2014 lap_time_s and cumulative_s are floats in seconds; 6h\u201324h races return large lap tables)"
+    },
+    {
+     "name": "openwec_session_race_control",
+     "desc": "Race-control flag and neutralisation periods for a session \u2014 Safety Car, Full Course Yellow (FCY) and flag spans with start lap, end lap and duration.",
+     "args": [
+      {
+       "n": "session_id",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{flag, label, start_lap, end_lap, duration_laps}]  (top-level array \u2014 captures SC, FCY, Slow Zone and flag periods by lap span)"
+    },
+    {
+     "name": "openwec_session_results",
+     "desc": "Official classification for one endurance racing session \u2014 finishing position, car number, car class, vehicle, team, tyre supplier, laps, total time and best lap.",
+     "args": [
+      {
+       "n": "session_id",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{position, car_number, car_class, vehicle, team, tyre_supplier, laps, total_time, best_lap_time, ...}]  (top-level array, one row per entered car across all classes)"
+    },
+    {
+     "name": "openwec_session_stints",
+     "desc": "Pit-stop and stint breakdown for an endurance race session \u2014 car number, class, team, stint number, start lap and end lap.",
+     "args": [
+      {
+       "n": "session_id",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{car_number, car_class, team, stint_number, start_lap, end_lap, ...}]  (top-level array \u2014 models pit-stop cycles and stint lengths per car)"
+    },
+    {
+     "name": "openwec_sessions",
+     "desc": "All practice, qualifying, hyperpole and race sessions for one endurance race weekend, returning the `session_id` needed by results and strategy tools.",
+     "args": [
+      {
+       "n": "series_key",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "year",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "event_id",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{id, raw_id, name, session_type, session_at, ...}]  (top-level array \u2014 pass `id` as `session_id` to openwec_session_results, openwec_session_stints, openwec_session_gaps and openwec_session_race_control)"
+    }
+   ]
+  },
+  {
+   "id": "owgr",
+   "name": "OWGR",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 1,
+   "tools": [
+    {
+     "name": "owgr_rankings",
+     "desc": "Official World Golf Ranking (OWGR) standings \u2014 weekly rolling 2-year world golf rankings with average/total points, applied vs actual event divisors, week-over-week movement, and player/country/region metadata.",
+     "args": [
+      {
+       "n": "pageSize",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "pageNumber",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "regionId",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "countryId",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{rankingsList:[{id, rank, isTied, lastWeekRank, endLastYearRank, pointsAverage, pointsTotal, pointsWon, pointsLost, divisorActual, divisorApplied, weekNumber, weekId, weekEndDate, player:{id, firstName, lastName, fullName, birthDate, gender, isAmateur, country:{id, name, iocCode, code2, code3, region:{id, name, code}}}}], totalNumberOfPages, totalNumberOfRankings}  \u2014 pointsLost is NEGATIVE; diviso"
+    }
+   ]
+  },
+  {
    "id": "pandascore",
    "name": "PandaScore",
    "kind": "sport",
@@ -11457,6 +13453,41 @@
      "desc": "The titles PandaScore covers, with the slug every other tool needs. Call this first rather than guessing a slug.",
      "args": [],
      "example": "[{id, name:'Counter-Strike', slug:'cs-go', current_version}]  (top-level array)"
+    }
+   ]
+  },
+  {
+   "id": "parlayapi",
+   "name": "ParlayAPI",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 2,
+   "tools": [
+    {
+     "name": "parlayapi_archive_coverage",
+     "desc": "Check the historical row count and outer game dates for one sport and source. Rows may contain only results, and there may be gaps between dates.",
+     "args": [
+      {
+       "n": "sport_key",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "source",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "{filters_applied, summary:{total_rows, earliest_date, latest_date}, by_sport, by_source, unavailable_metrics}"
+    },
+    {
+     "name": "parlayapi_nba_preview",
+     "desc": "Sample up to five NBA events. Read the returned bookmaker, market, outcome, price and available market clock. An empty events array is a valid result.",
+     "args": [],
+     "example": "{demo, sport_key, events_returned, events:[{id, home_team, away_team, commence_time, bookmakers:[{key, markets:[{key, last_update, outcomes:[{name, price}]}]}]}]}"
     }
    ]
   },
@@ -13282,6 +15313,667 @@
    ]
   },
   {
+   "id": "puntersedge",
+   "name": "PuntersEdge",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": false,
+   "count": 13,
+   "tools": [
+    {
+     "name": "puntersedge_demo_best_odds",
+     "desc": "No key needed. A small live sample: the best price per selection across books, with an arbitrage flag, for up to 3 upcoming events in one sport.",
+     "args": [
+      {
+       "n": "sport",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{demo:true, note, signup_url, sport, cached, events:[{home_team, away_team, commence_time, selections:[{name, best_price, best_bookmaker}], arb_exists, arb_profit_pct}]}  \u2014 `arb_exists` is true when the best prices ACROSS books beat the field. Team naming is per-bookmaker, so the same fixture can appear twice under different spellings ('Warriors' and 'New Zealand Warriors'); the keyed tools carry"
+    },
+    {
+     "name": "puntersedge_demo_book_sport",
+     "desc": "No key needed. A small live sample of one bookmaker's prices for one sport \u2014 a few events, or a few races when the sport is a racing code.",
+     "args": [
+      {
+       "n": "book",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "sport",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "{demo:true, note, signup_url, book, sport, type:'sports'|'racing', has_data, cached, items:[\u2026]}  \u2014 `items` shape follows `type`: sports \u2192 [{home_team, away_team, commence_time, prices:[{name, price}]}]; racing \u2192 [{venue, race_number, start_time, runners:[{name, number, price}]}]. Read `type` before indexing."
+    },
+    {
+     "name": "puntersedge_demo_racing_next_to_go",
+     "desc": "No key needed. A small live sample: the next 3 races, up to 5 runners each, with the best 3 bookmaker win prices per runner.",
+     "args": [],
+     "example": "{demo:true, note, signup_url, shape, races:[{race_id, venue, race_number, category:'horse'|'greyhound'|'harness', start_time, country, runners:[{name, number, bookmakers:[{key, win_price, source_url}]}]}]}  \u2014 an ENVELOPE, unlike the keyed puntersedge_racing_next_to_go, which returns a bare array of much richer race objects. `race_id` is the same id, so anything built here carries over."
+    },
+    {
+     "name": "puntersedge_racing_best_odds",
+     "desc": "Best win, place and tote price per runner across all books, with the book offering it, the spread to the worst price, and a race-level market percentage under 100 when the best prices beat the field. Costs 3 credits.",
+     "args": [
+      {
+       "n": "num_races",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "categories",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "country",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "include_unresolved",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "venue",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "bookmakers",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{race_id, venue, race_number, race_name, category, country, start_time, books_compared, market_percentage, runners:[{name, number, barrier, jockey, trainer, best_win:{price, bookmaker, age_seconds, stale, source_url}, best_place:{\u2026}, best_tote:{\u2026}, books_quoting_win, books_quoting_place, price_spread_pct}], scratchings, data_age_seconds, stale}]  (top-level ARRAY). `market_percentage` UNDER 100 ="
+    },
+    {
+     "name": "puntersedge_racing_closing_lines",
+     "desc": "The permanent closing-line archive: one row per race/runner/bookmaker with the last price before the jump, the first price after the market opened, and the finishing position. The CLV and backtesting surface. Costs 5 credits (JSON). Needs Standard or higher \u2014 Free and Hobby get a 403. Standard reads a rolling 90 days, Plus and above the whole archive; `window_days` on the response says which.",
+     "args": [
+      {
+       "n": "date_from",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_to",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "venue",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "bookmakers",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "category",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "country",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "race_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "closing_only",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "resulted_only",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "include_flagged",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "format",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{archive_from, limit, offset, total_rows, rows_returned, resulted_rows, rows:[{race_id, venue, venue_id, venue_site, race_number, category, country, start_time, meeting_date_aet, bookmaker_key, runner_name, runner_number, runner_key, runner_ref, open_win_price, close_win_price, open_secs_to_jump, close_secs_to_jump, points_observed, is_closing_line, open_is_baseline, finish_position, result_status"
+    },
+    {
+     "name": "puntersedge_racing_events",
+     "desc": "The CARD: every race scheduled in the next few hours, priced or not, with distance, class, track condition and scratchings. Every country by default \u2014 pass country=AU with include_unresolved=true for an Australian card. Costs 1 credit. Use this for the schedule and next-to-go for the prices.",
+     "args": [
+      {
+       "n": "hours_ahead",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "categories",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "country",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "include_unresolved",
+       "t": "boolean",
+       "r": false
+      }
+     ],
+     "example": "[{race_id, venue, venue_id, venue_canonical, venue_site, race_number, category, start_time, country, race_name, distance_m, track_condition, weather, race_class, conditions, prize_total, rail, track_name, scratchings:[{name, number, barrier, scratched_at}]}]  (top-level ARRAY, NO prices). A race listed here with no prices yet is one no book has opened \u2014 the priced window is puntersedge_racing_next"
+    },
+    {
+     "name": "puntersedge_racing_movers",
+     "desc": "Steamers and drifters: runners whose price has moved materially since the market opened, confirmed across several books. Costs 3 credits.",
+     "args": [
+      {
+       "n": "direction",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "min_move_pct",
+       "t": "number",
+       "r": false
+      },
+      {
+       "n": "min_books",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "categories",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "country",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "include_unresolved",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "max_mins_to_jump",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "[{runner, number, venue, race_number, category, country, start_time, mins_to_jump, direction:'firming'|'drifting', move_pct, open_price, current_price, books_firming, books_drifting, books_unchanged, books_quoting, books_with_history, bookmakers:[{key, open_price, current_price, move_pct, open_secs_to_jump, points, counted_in_consensus}]}]  (top-level ARRAY). `move_pct` is NEGATIVE for a firming r"
+    },
+    {
+     "name": "puntersedge_racing_next_to_go",
+     "desc": "The priced card: the next races with every runner and EVERY bookmaker's win and place price, plus scratchings and per-book freshness. Every country by default \u2014 pass country=AU with include_unresolved=true for an Australian card. Costs 2 credits up to 20 races, 3 for 21\u201360, 4 for 61\u2013200; num_races=200 pulls every currently quoted race in one call.",
+     "args": [
+      {
+       "n": "num_races",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "categories",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "country",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "include_unresolved",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "venue",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "bookmakers",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{race_id, venue, venue_id, venue_canonical, venue_site, race_number, category, start_time, country, race_name, distance_m, track_condition, race_class, scratchings:[{name, number, barrier, scratched_at}], runners:[{name, number, barrier, jockey, trainer, bookmakers:[{key, win_price, place_price, age_seconds, stale, refresh_tier, source_url}]}], data_age_seconds, freshest_age_seconds, refresh_tier"
+    },
+    {
+     "name": "puntersedge_racing_results",
+     "desc": "Settled AU/NZ results: finishing order, each bookmaker's settled fixed price, starting prices, dividends, scratchings and their deductions. Costs 2 credits.",
+     "args": [
+      {
+       "n": "hours_back",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "categories",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "venue",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "country",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "status",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "[{race_id, venue, venue_canonical, race_number, category, country, start_time, race_name, distance_m, track_condition, going, status:'final'|'interim'|'abandoned', status_note, field_status, placings:[{name, number, position, win_price, place_price, sp, sp_note}], runners:[{name, number, position, status:'ran'|'scratched'|'late_scratching'|'reserve', dead_heat, jockey, trainer, sp, margin, time_s,"
+    },
+    {
+     "name": "puntersedge_racing_venues",
+     "desc": "Canonical venue directory \u2014 every track actually served recently, with its canonical id, multi-track site key and every raw spelling observed. The join key between this API's data and official sources that spell venues differently. Costs 1 credit.",
+     "args": [],
+     "example": "[{venue_id, venue_canonical, venue_site, country, categories:['horse'|'harness'|'greyhound'], spellings:[\u2026]}]  (top-level ARRAY). The LIST is measured \u2014 a venue appears because races actually ran there \u2014 while the identity is curated. `venue_site` joins multi-track complexes: Sandown, Sandown Hillside, Sandown Lakeside and Sandown Park all carry site 'sandown'. `spellings` is what lets you map his"
+    },
+    {
+     "name": "puntersedge_sport_best_odds",
+     "desc": "Best available price per selection across all books for one sport's upcoming events, with every book's price alongside and an arbitrage flag. Costs 3 credits. An unknown sport_key returns 404 and costs nothing.",
+     "args": [
+      {
+       "n": "sport_key",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "[{id, sport_key, home_team, away_team, commence_time, selections:[{name, best_price, best_bookmaker, all_prices:[{bookmaker, price}]}], arb_exists, arb_profit_pct}]  (top-level ARRAY). `arb_exists` is true when the best prices ACROSS books beat the field; `all_prices` carries every book's price on that selection, so the spread is readable without a second call."
+    },
+    {
+     "name": "puntersedge_sport_odds",
+     "desc": "Every bookmaker's prices for one sport's upcoming events, with per-book freshness and a data-quality score. Costs 1 credit PER REQUESTED MARKET, so keep `markets` narrow. PRE-MATCH ONLY \u2014 there is no in-play feed.",
+     "args": [
+      {
+       "n": "sport_key",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "markets",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "bookmakers",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "competition",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "include_unknown_competition",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "oddsFormat",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "maxAgeMinutes",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "[{id, sport_key, sport_title, competition, odds_format, commence_time, home_team, away_team, canonical_event_id, bookmakers:[{key, title, last_update, age_seconds, stale, quality:{score, status, issues, source_count, stale_after_seconds}, markets:[{key:'h2h', quality:{\u2026}, outcomes:[{name, price, point}]}]}], data_quality, data_age_seconds, stale, stale_bookmakers}]  (top-level ARRAY). Outcome `nam"
+    },
+    {
+     "name": "puntersedge_sports",
+     "desc": "The sports catalogue \u2014 every sport_key the odds tools accept, with its title and group. Costs 1 credit. Start here; racing is NOT in this list and has its own tools.",
+     "args": [],
+     "example": "[{key:'afl'|'nrl'|'nba'|'soccer_epl'|\u2026, title, group, active}]  (top-level ARRAY). There is no racing sport_key \u2014 horse, harness and greyhound racing live under the puntersedge.racing tools, and passing 'horse-racing' to the odds tools returns 404."
+    }
+   ]
+  },
+  {
+   "id": "pwhl",
+   "name": "PWHL",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 7,
+   "tools": [
+    {
+     "name": "pwhl_schedule",
+     "desc": "Full-season PWHL game schedule and final results for a season_id \u2014 game_id, played dates, ISO-8601 timestamps, home/visiting team ids and goal counts.",
+     "args": [
+      {
+       "n": "season_id",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "feed",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "view",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "client_code",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "fmt",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{SiteKit:{Parameters:{\u2026}, Schedule:[{id, game_id, season_id, quick_score, date_played:'YYYY-MM-DD', date_tbd, date, date_with_day, date_time_played, GameDateISO8601, home_team, visiting_team, home_goal_count, visiting_goal_count, \u2026}]}}  \u2014 home_team and visiting_team are string ids matching pwhl_teams.Teamsbyseason[].id."
+    },
+    {
+     "name": "pwhl_scorebar",
+     "desc": "Rolling PWHL scoreboard window around today \u2014 live, recent and upcoming games configurable by days back and days ahead.",
+     "args": [
+      {
+       "n": "numberofdaysahead",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "numberofdaysback",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "feed",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "view",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "client_code",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "fmt",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{SiteKit:{Parameters:{\u2026}, Scorebar:[{ID, SeasonID, league_id, game_number, quick_score, Date:'YYYY-MM-DD', GameDate, GameDateISO8601, \u2026}]}}  \u2014 PascalCase keys (ID, SeasonID, Date) differ from snake_case in pwhl_schedule; Scorebar is empty in the off-season."
+    },
+    {
+     "name": "pwhl_seasons",
+     "desc": "List every PWHL season (pre-season, regular season and playoffs) with season_id, date range and active season pointer \u2014 call first to discover valid season_id values.",
+     "args": [
+      {
+       "n": "feed",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "view",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "client_code",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "fmt",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{SiteKit:{Parameters:{feed, view, client_code, fmt, league_id, season_id}, Seasons:[{season_id, season_name, shortname, career:'1'|'0', playoff:'1'|'0', start_date:'YYYY-MM-DD', end_date:'YYYY-MM-DD'}]}}  \u2014 Parameters.season_id is the active season; all ids/flags are strings."
+    },
+    {
+     "name": "pwhl_standings",
+     "desc": "PWHL league standings table for a season_id \u2014 wins, losses, OT losses, points, team codes and playoff clinch indicators.",
+     "args": [
+      {
+       "n": "season_id",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "feed",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "view",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "stat",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "client_code",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "fmt",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{SiteKit:{Parameters:{\u2026}, Statviewtype:[{repeatheader:1, name:'PWHL'}, {team_id, name, nickname, city, team_code, placeholder, division_id, wins, losses, ties, ot_losses, \u2026}]}}  \u2014 GOTCHA: Statviewtype[0] is a header divider ({repeatheader:1, name:'PWHL'}) with no team_id; filter for rows containing team_id. Clinch markers appear prefixed on `name` (e.g. 'x - Montr\u00e9al Victoire')."
+    },
+    {
+     "name": "pwhl_teams",
+     "desc": "All PWHL franchises for a season_id \u2014 numeric team id, full name, city, 3-letter code, nickname, division and logo URL.",
+     "args": [
+      {
+       "n": "season_id",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "feed",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "view",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "client_code",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "fmt",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{SiteKit:{Parameters:{\u2026}, Teamsbyseason:[{id, name, city, code, nickname, team_caption, division_id, division_long_name, division_short_name, team_logo_url}]}}  \u2014 `id` (string) is the join key used by home_team/visiting_team in pwhl_schedule."
+    },
+    {
+     "name": "pwhl_top_goalies",
+     "desc": "PWHL goaltending leaders for a season_id \u2014 goalie bio, games played, wins, goals-against average, save percentage and shutouts.",
+     "args": [
+      {
+       "n": "season_id",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "feed",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "view",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "stat",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "client_code",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "fmt",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{SiteKit:{Parameters:{\u2026}, Statviewtype:[{player_id, shortname, rookie, first_name, last_name, name, phonetic_name, active, height, weight, position:'G', \u2026}]}}  \u2014 all numeric stats arrive as strings."
+    },
+    {
+     "name": "pwhl_top_scorers",
+     "desc": "PWHL skater scoring leaders for a season_id \u2014 player bio, team, games played, goals, assists, points and shooting statistics.",
+     "args": [
+      {
+       "n": "season_id",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "feed",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "view",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "stat",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "client_code",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "fmt",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{SiteKit:{Parameters:{\u2026}, Statviewtype:[{player_id, shortname, first_name, last_name, name, phonetic_name, active, height, weight, age, \u2026}]}}  \u2014 all numeric stats arrive as strings; weight is commonly '0' in PWHL feeds."
+    }
+   ]
+  },
+  {
    "id": "racingandsports",
    "name": "Racing and Sports",
    "kind": "gambling",
@@ -13731,6 +16423,125 @@
       }
      ],
      "example": "[{league_id, name, season, status, sport, total_rosters, scoring_settings, roster_positions, settings, draft_id, previous_league_id}]  (top-level array)"
+    }
+   ]
+  },
+  {
+   "id": "smarkets",
+   "name": "Smarkets Exchange",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 6,
+   "tools": [
+    {
+     "name": "smarkets_event_markets",
+     "desc": "All exchange markets (winner, handicap, totals, outrights) for a Smarkets event \u2014 returns market ids for contracts, quotes, and volumes.",
+     "args": [
+      {
+       "n": "event_id",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "{markets:[{id, name, event_id, market_type:{name, param}, state, bet_delay, complete, display_order, hidden, inplay_enabled, slug, winner_count}]}  \u2014 pass `markets[].id` into smarkets_market_contracts, smarkets_market_quotes, and smarkets_market_volumes (note: Smarkets rejects `?limit=` on this route)"
+    },
+    {
+     "name": "smarkets_events",
+     "desc": "Paginated Smarkets exchange events tree (sports, competitions, upcoming/live matches, and prediction markets) with bettable flags and parent links.",
+     "args": [
+      {
+       "n": "state",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "parent_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "inplay_enabled",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "with_upcoming_events",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "sort",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "pagination_last_id",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{events:[{id, name, short_name, slug, full_slug, parent_id, type, state, bettable, bet_allowed, inplay_enabled, hidden, display_order, start_date, start_datetime, end_date, description, special_rules, created, modified}], pagination:{next_page}}  \u2014 parent category rows have `bettable: false`; pass `bettable: true` event ids (or ids from smarkets_popular_events) to smarkets_event_markets"
+    },
+    {
+     "name": "smarkets_market_contracts",
+     "desc": "All outcome contracts (runners/selections) for a Smarkets market, mapping each numeric contract id to its human-readable name and contract_type.",
+     "args": [
+      {
+       "n": "market_id",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "{contracts:[{id, name, market_id, competitor_id, contract_type:{name:'HOME'|'DRAW'|'AWAY'|\u2026}, display_order, hidden, slug, state_or_outcome}]}  \u2014 join `contracts[].id` against the top-level contract_id keys returned by smarkets_market_quotes"
+    },
+    {
+     "name": "smarkets_market_quotes",
+     "desc": "Live bid/offer order book for every contract in a Smarkets market \u2014 prices are implied-probability BASIS POINTS (0-10000) and quantities are 1/10000ths of currency payout.",
+     "args": [
+      {
+       "n": "market_id",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "{'<contract_id>':{bids:[{price:2174, quantity:4139834}], offers:[{price:3226, quantity:1328609}]}}  \u2014 CRITICAL UNITS: top-level object keyed by contract_id string (look up names via smarkets_market_contracts). `price` is BASIS POINTS of implied probability (0-10000): 2174 = 21.74% implied prob = decimal odds 10000 / 2174 = 4.60; `offers` are prices available to BACK (buy), `bids` are prices availa"
+    },
+    {
+     "name": "smarkets_market_volumes",
+     "desc": "Cumulative traded exchange volume (`volume` and `double_stake_volume`) for one Smarkets market.",
+     "args": [
+      {
+       "n": "market_id",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "{volumes:[{market_id, volume, double_stake_volume}]}  \u2014 cumulative matched volume for the market (`volume` = single-side payout volume; `double_stake_volume` = combined stakes matched across both sides)"
+    },
+    {
+     "name": "smarkets_popular_events",
+     "desc": "Most popular active Smarkets event ids for one sport slug \u2014 the fastest shortcut to high-liquidity bettable fixtures without walking the event tree.",
+     "args": [
+      {
+       "n": "sport",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "{popular_event_ids:['45487640', '45487633', \u2026]}  \u2014 string event ids ready to pass directly into smarkets_event_markets"
     }
    ]
   },
@@ -14810,6 +17621,956 @@
    ]
   },
   {
+   "id": "sportsdatahq",
+   "name": "SportsDataHQ",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": true,
+   "proxied": false,
+   "verified": false,
+   "count": 24,
+   "tools": [
+    {
+     "name": "sportsdatahq_cricket_get_odds",
+     "desc": "Cricket market lines by game or date, with opening and closing snapshots. Priced per game returned, so check the cost before pulling a whole season.",
+     "args": [
+      {
+       "n": "match_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "competition",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "season",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "end_date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_cricket_get_schedule",
+     "desc": "Upcoming Cricket schedule for the next N days. Includes a consensus market line where one exists.",
+     "args": [
+      {
+       "n": "competition",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "days",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "gender",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "include_live",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_golf_get_schedule",
+     "desc": "Upcoming Golf schedule for the next N days, or a date or range. Includes a consensus market line where one exists.",
+     "args": [
+      {
+       "n": "days",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_from",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_to",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_golf_get_winner_odds",
+     "desc": "Golf tournament winner prices for the majors, opening and latest, with implied probability.",
+     "args": [
+      {
+       "n": "tournament_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "season",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "major",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "player_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "bookmaker",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_mlb_get_odds",
+     "desc": "MLB market lines by game or date, with opening and closing snapshots. Priced per game returned, so keep date ranges narrow.",
+     "args": [
+      {
+       "n": "game_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "end_date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_mlb_get_schedule",
+     "desc": "Upcoming MLB schedule for the next N days, or a date or range. Includes a consensus market line where one exists.",
+     "args": [
+      {
+       "n": "days",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_from",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_to",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_mlb_get_standings",
+     "desc": "MLB standings, optionally by season or league.",
+     "args": [
+      {
+       "n": "season",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "year",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_mma_get_odds",
+     "desc": "MMA market lines by bout, event or date, with opening and closing snapshots. Priced per fight returned, so keep date ranges narrow.",
+     "args": [
+      {
+       "n": "bout_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "event_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "end_date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_mma_get_schedule",
+     "desc": "Upcoming MMA schedule for the next N days, or a date or range. Includes a consensus market line where one exists.",
+     "args": [
+      {
+       "n": "days",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_from",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_to",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_nba_get_odds",
+     "desc": "NBA market lines by game or date, with opening and closing snapshots. Priced per game returned, so keep date ranges narrow.",
+     "args": [
+      {
+       "n": "game_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "end_date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_nba_get_schedule",
+     "desc": "Upcoming NBA schedule for the next N days, or a date or range. Includes a consensus market line where one exists.",
+     "args": [
+      {
+       "n": "days",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_from",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_to",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_nba_get_standings",
+     "desc": "NBA standings, optionally by season, conference or league.",
+     "args": [
+      {
+       "n": "season",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "conference",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "year",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_nfl_get_odds",
+     "desc": "NFL market lines by game or date, with opening and closing snapshots. Priced per game returned, so check the cost before pulling a whole season.",
+     "args": [
+      {
+       "n": "game_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "end_date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "season",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "bookmaker",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "snapshot_type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "estimate_only",
+       "t": "boolean",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_nfl_get_schedule",
+     "desc": "Upcoming NFL schedule for the next N days or a specific week. Includes a consensus market line where one exists.",
+     "args": [
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "week",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "days",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_name",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_nfl_get_standings",
+     "desc": "NFL standings, optionally by season, conference or division.",
+     "args": [
+      {
+       "n": "season",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "conference",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "division",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "year",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_nhl_get_odds",
+     "desc": "NHL market lines by game or date, with opening and closing snapshots. Priced per game returned, so check the cost before pulling a whole season.",
+     "args": [
+      {
+       "n": "game_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "end_date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "season",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "bookmaker",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "snapshot_type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "all_books",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "estimate_only",
+       "t": "boolean",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_nhl_get_schedule",
+     "desc": "Upcoming NHL schedule for the next N days, or a date or range. Includes a consensus market line where one exists.",
+     "args": [
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "days",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_from",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_to",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_nhl_get_standings",
+     "desc": "NHL standings, optionally by season, conference or division.",
+     "args": [
+      {
+       "n": "conference",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "division",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "season",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "year",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_soccer_get_odds",
+     "desc": "Soccer market lines by game or date, with opening and closing snapshots. Priced per game returned, so check the cost before pulling a whole season.",
+     "args": [
+      {
+       "n": "game_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "end_date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "season",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_soccer_get_schedule",
+     "desc": "Upcoming Soccer schedule for the next N days, or a date or range. Includes a consensus market line where one exists.",
+     "args": [
+      {
+       "n": "days",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "team",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_from",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_to",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "team_name",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_soccer_get_standings",
+     "desc": "Soccer standings, optionally by season or league.",
+     "args": [
+      {
+       "n": "season",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "year",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_tennis_get_odds",
+     "desc": "Tennis market lines by match, tournament or date, with opening and closing snapshots. Priced per match returned, so keep ranges narrow.",
+     "args": [
+      {
+       "n": "match_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "tournament_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "end_date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_tennis_get_rankings",
+     "desc": "Tennis player rankings by season, week or date.",
+     "args": [
+      {
+       "n": "season",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "week",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "player_id",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "year",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    },
+    {
+     "name": "sportsdatahq_tennis_get_schedule",
+     "desc": "Upcoming Tennis schedule for the next N days, or a date or range. Includes a consensus market line where one exists.",
+     "args": [
+      {
+       "n": "days",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_from",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "date_to",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "league",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "JSON object with the rows for this query. Shape not yet verified against a live keyed response."
+    }
+   ]
+  },
+  {
    "id": "sportsdataio",
    "name": "SportsDataIO",
    "kind": "sport",
@@ -15252,6 +19013,77 @@
    ]
   },
   {
+   "id": "statsbomb",
+   "name": "StatsBomb Open Data",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 5,
+   "tools": [
+    {
+     "name": "statsbomb_competitions",
+     "desc": "Catalogue of all 80 free competition-seasons in StatsBomb Open Data with competition_id, season_id, gender, international flag and match_available / match_available_360 timestamps \u2014 call this first to discover valid IDs.",
+     "args": [],
+     "example": "[{competition_id:9, season_id:281, country_name:'Germany', competition_name:'1. Bundesliga', competition_gender:'male', competition_youth:false, competition_international:false, season_name:'2023/2024', match_updated, match_updated_360, match_available_360, match_available}]  \u2014 ~35 KB (80 competition-seasons). Feed `(competition_id, season_id)` to statsbomb_matches; check `match_available_360` is"
+    },
+    {
+     "name": "statsbomb_events",
+     "desc": "Complete on-ball event stream for one StatsBomb match (passes, shots with statsbomb_xg, carries, pressures, duels and tactical formations on a 120x80 yard pitch). LARGE (~2-4 MB, ~3,000-4,500 events per match).",
+     "args": [
+      {
+       "n": "match_id",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{id:'uuid', index:1, period:1, timestamp:'00:00:00.000', minute:0, second:0, type:{id, name:'Starting XI'|'Pass'|'Shot'|'Carry'|'Pressure'|\u2026}, possession:1, possession_team:{id, name}, play_pattern:{id, name}, team:{id, name}, player:{id, name}, position:{id, name}, location:[x, y], duration, under_pressure, related_events:[\u2026], tactics:{formation, lineup:[\u2026]}, pass:{recipient, length, angle, heig"
+    },
+    {
+     "name": "statsbomb_lineups",
+     "desc": "Both matchday squads for one StatsBomb match: player IDs, names, jersey numbers, nationalities, disciplinary cards and timed positional stints including substitutions and tactical shifts.",
+     "args": [
+      {
+       "n": "match_id",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{team_id:771, team_name:'France', lineup:[{player_id:2972, player_name:'Marcus Thuram', player_nickname, jersey_number:26, country:{id, name}, cards:[{time:'86:24', card_type:'Yellow Card', reason, period:2}], positions:[{position_id:23, position:'Center Forward', from:'41:01', to:'41:20', from_period:1, to_period:1, start_reason, end_reason}]}]}]  \u2014 2 team objects (~28 KB). Lightweight way to in"
+    },
+    {
+     "name": "statsbomb_matches",
+     "desc": "Every match in one StatsBomb Open Data competition-season: match_id, match_date, kick_off, teams with managers, final score, stage, stadium, referee and 360 coverage status.",
+     "args": [
+      {
+       "n": "competition_id",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "season_id",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{match_id:3857276, match_date:'2022-12-01', kick_off:'15:00:00.000', competition:{competition_id, country_name, competition_name}, season:{season_id, season_name}, home_team:{home_team_id, home_team_name, home_team_gender, home_team_group, country, managers:[{id, name, nickname, dob, country}]}, away_team:{\u2026}, home_score, away_score, match_status, match_status_360, match_week, competition_stage:{"
+    },
+    {
+     "name": "statsbomb_three_sixty",
+     "desc": "StatsBomb 360 freeze-frame tracking data for one match: camera visible_area polygon and (x, y) pitch locations of every visible teammate, opponent and goalkeeper per event_uuid. VERY LARGE (~5-10 MB per match; 404s without 360 coverage).",
+     "args": [
+      {
+       "n": "match_id",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{event_uuid:'f651a6c4-55e3-4e0f-a178-59414ba83d6a', visible_area:[x1, y1, x2, y2, \u2026], freeze_frame:[{teammate:true, actor:false, keeper:false, location:[x, y]}]}]  \u2014 VERY LARGE (~9.03 MB / 3,683 frames for match 3869685). Freeze frames carry `teammate`/`actor`/`keeper` booleans and 120x80 yard `[x, y]` coordinates, NOT player IDs. Join `event_uuid` to `id` in statsbomb_events. Returns HTTP 404 fo"
+    }
+   ]
+  },
+  {
    "id": "supercoach",
    "name": "SuperCoach",
    "kind": "sport",
@@ -15427,6 +19259,133 @@
       }
      ],
      "example": "array of {id, name, abbrev, ...}"
+    }
+   ]
+  },
+  {
+   "id": "sxbet",
+   "name": "SX Bet",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 6,
+   "tools": [
+    {
+     "name": "sxbet_fixtures",
+     "desc": "Active scheduled and live fixtures for one league on SX Bet, returning eventId values needed to query per-event markets and trades.",
+     "args": [
+      {
+       "n": "leagueId",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "{status:'success', data:[{leagueId, leagueLabel, sportId, eventId, participantOneId, participantTwoId, \u2026}]}  (pass eventId into sxbet_markets_active or sxbet_trades)"
+    },
+    {
+     "name": "sxbet_leagues",
+     "desc": "Leagues on SX Bet with numeric leagueId and active status, optionally filtered to one sportId (e.g. sportId=1 for NBA/NCAA basketball).",
+     "args": [
+      {
+       "n": "sportId",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{status:'success', data:[{leagueId, label, sportId, active}]}  (feed leagueId into sxbet_fixtures or sxbet_markets_active)"
+    },
+    {
+     "name": "sxbet_markets_active",
+     "desc": "Active binary betting markets on the SX Bet CLOB exchange, filterable by sportIds, leagueId, eventId, main line, or live-only, with cursor pagination.",
+     "args": [
+      {
+       "n": "sportIds",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "leagueId",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "eventId",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "onlyMainLine",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "liveOnly",
+       "t": "boolean",
+       "r": false
+      },
+      {
+       "n": "betGroup",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "type",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "pageSize",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "paginationKey",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{status:'success', data:{markets:[{status, marketHash, outcomeOneName, outcomeTwoName, outcomeVoidName, teamOneName, teamTwoName, type, gameTime, sportXeventId, liveEnabled, sportLabel, sportId, leagueId, tradingModes:['CLOB']}], nextKey}}"
+    },
+    {
+     "name": "sxbet_markets_popular",
+     "desc": "Curated trending and high-activity markets currently featured on the SX Bet exchange (may return an empty data array when none are featured).",
+     "args": [],
+     "example": "{status:'success', data:[{marketHash, outcomeOneName, outcomeTwoName, sportXeventId, sportId, leagueId, \u2026}]}  (data may be [] when no popular markets are pinned)"
+    },
+    {
+     "name": "sxbet_sports",
+     "desc": "All 30 supported sports on SX Bet with numeric sportId values (1=Basketball, 2=Hockey, 3=Baseball, 5=Soccer, 6=Tennis, 7=MMA, 8=Football).",
+     "args": [],
+     "example": "{status:'success', data:[{sportId, label}]}  (30 sports; feed sportId into sxbet_leagues or sportIds into sxbet_markets_active)"
+    },
+    {
+     "name": "sxbet_trades",
+     "desc": "Public recent trade tape (v3) on SX Bet with stakes, returns, and 10^20-scaled implied-probability odds, optionally filtered by marketHash or eventId.",
+     "args": [
+      {
+       "n": "marketHash",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "eventId",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "perPage",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "nextKey",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{status:'success', data:{trades:[{tradeId, marketHash, isBettingOutcomeOne, isParlay, totalStake, totalReturn, weightedAverageOdds, betTime, gameTime, userAddress, \u2026}], \u2026}}  \u2014 UNITS: weightedAverageOdds is implied probability * 10^20 (decimal odds = 10^20 / weightedAverageOdds); totalStake/totalReturn are atomic token integers (USDC = 6 decimals)"
     }
    ]
   },
@@ -16082,6 +20041,42 @@
    ]
   },
   {
+   "id": "tennismylife",
+   "name": "TennisMyLife",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 3,
+   "tools": [
+    {
+     "name": "tennismylife_ongoing",
+     "desc": "Ongoing ATP tournament match results and serve/return box-score statistics (CSV parsed to JSON rows) \u2014 aces, double faults, first-serve %, break points saved/faced, rankings and set scores.",
+     "args": [],
+     "example": "[{tourney_id, tourney_name, surface, draw_size, tourney_level, indoor:'O'|'I', tourney_date:'YYYYMMDD', match_num, winner_id, winner_seed, winner_entry, winner_name, winner_hand, winner_ht, winner_ioc, winner_age, winner_rank, winner_rank_points, loser_id, loser_seed, loser_entry, loser_name, loser_hand, loser_ht, loser_ioc, loser_age, loser_rank, loser_rank_points, score, best_of, round, minutes,"
+    },
+    {
+     "name": "tennismylife_players",
+     "desc": "Complete ATP player biographical catalogue (~7,643 players, CSV parsed to JSON rows) \u2014 ATP player id, full name, birthdate, height, weight, turned-pro year, birthplace, coaches, hand, backhand and IOC country code.",
+     "args": [],
+     "example": "[{id, player, atpname, birthdate:'YYYYMMDD', weight, height, turnedpro, birthplace, coaches, hand:'R'|'L'|'', backhand, ioc}]  (~621 KB / ~7,643 rows; ALL VALUES ARE STRINGS; join `id` against `winner_id`/`loser_id` in match CSVs; birthdate is compact YYYYMMDD)."
+    },
+    {
+     "name": "tennismylife_season_matches",
+     "desc": "Full ATP Tour season match-by-match results and serve/return statistics for any Open Era year back to 1968 (~2,900 matches/year, CSV parsed to JSON rows).",
+     "args": [
+      {
+       "n": "year",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{tourney_id, tourney_name, surface, draw_size, tourney_level, indoor:'O'|'I', tourney_date:'YYYYMMDD', match_num, winner_id, winner_seed, winner_entry, winner_name, winner_hand, winner_ht, winner_ioc, winner_age, winner_rank, winner_rank_points, loser_id, loser_seed, loser_entry, loser_name, loser_hand, loser_ht, loser_ioc, loser_age, loser_rank, loser_rank_points, score, best_of, round, minutes,"
+    }
+   ]
+  },
+  {
    "id": "theoddsapi",
    "name": "The Odds API",
    "kind": "gambling",
@@ -16658,6 +20653,167 @@
    ]
   },
   {
+   "id": "uefa",
+   "name": "UEFA",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 5,
+   "tools": [
+    {
+     "name": "uefa_livescore",
+     "desc": "Live in-play UEFA matches across all competitions with current score, clock, teams, and competition metadata. Returns an empty array ([]) whenever no UEFA match is currently in play.",
+     "args": [],
+     "example": "[{id, homeTeam, awayTeam, score, kickOffTime, status, competition, round, matchday, \u2026}]  (top-level array; legitimately empty [] outside live European match windows)"
+    },
+    {
+     "name": "uefa_matches",
+     "desc": "Fixtures and results for any UEFA competition and season (Champions League, Europa, Conference, Euro, Nations League, Women's UCL). Returns a top-level array of rich match objects with scores, kickOffTime, teams, matchday, round, referees, and playerEvents.",
+     "args": [
+      {
+       "n": "competitionId",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "seasonYear",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "order",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "[{id, competition, competitionPhase, seasonYear, round, matchday, leg, sessionNumber, kickOffTime, fullTimeAt, status, homeTeam:{id, idProvider:'FAME', internationalName, countryCode, logoUrl}, awayTeam:{\u2026}, score, condition, lineupStatus, matchAttendance, behindClosedDoors, referees, playerEvents, relatedMatches}]  (top-level array; ~35 KB/match)"
+    },
+    {
+     "name": "uefa_player_rankings",
+     "desc": "Season player stat leaderboards for any UEFA competition (goals, assists, attempts, minutes played, saves, top speed, etc.), with hydrated player bio and club metadata.",
+     "args": [
+      {
+       "n": "competitionId",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "seasonYear",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "phase",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "stats",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "optionalFields",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "order",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "[{idProvider:'FAME', playerId, teamId, player:{id, internationalName, clubShirtName, fieldPosition, detailedFieldPosition, clubId, clubJerseyNumber, countryCode, birthDate, age, height, imageUrl}, team:{id, internationalName, countryCode, logoUrl}, statistics:[{name, value (STRING), translations}]}]  (top-level array; statistics[].value is a STRING)"
+    },
+    {
+     "name": "uefa_standings",
+     "desc": "League-phase or group-stage standings tables for any UEFA competition and season, including per-team rows, qualificationLabels, round metadata, and table status.",
+     "args": [
+      {
+       "n": "competitionId",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "seasonYear",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "[{group:{competitionId, id, metaData:{groupName, groupShortName}, order, phase, roundId, seasonYear, teams:[\u2026]}, items:[\u2026], qualificationLabels:[\u2026], round:{\u2026}, status}]  (top-level array \u2014 1 entry for the 36-team League phase, or 1 per group in group-stage competitions)"
+    },
+    {
+     "name": "uefa_team_rankings",
+     "desc": "Season club or national-team stat leaderboards for any UEFA competition (goals, attempts, possession, passing accuracy, recovered balls, clean sheets, etc.), with hydrated team metadata.",
+     "args": [
+      {
+       "n": "competitionId",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "seasonYear",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "phase",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "stats",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "optionalFields",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "order",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "limit",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "offset",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "[{idProvider:'FAME', teamId, team:{id, internationalName, countryCode, associationId, confederationType, logoUrl}, statistics:[{name, value (STRING), translations}]}]  (top-level array; statistics[].value is a STRING)"
+    }
+   ]
+  },
+  {
    "id": "ufc",
    "name": "UFC",
    "kind": "sport",
@@ -16665,7 +20821,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 9,
+   "count": 11,
    "tools": [
     {
      "name": "ufc_athlete",
@@ -16802,6 +20958,30 @@
      "desc": "The JSON:API resource index \u2014 all 291 resource types ufc.com exposes, for discovering surfaces this spec does not wrap yet.",
      "args": [],
      "example": "{jsonapi:{version}, links:{'node--event':{href}, 'node--athlete':{href}, 'athlete_stat--athlete_stat':{href}, \u2026291 entries\u2026}}  \u2014 each key is a resource type and its href is the collection URL. Useful when you need something this provider does not expose; most of the 291 are CMS plumbing (paragraphs, media, config) rather than sport data."
+    },
+    {
+     "name": "ufc_live_event",
+     "desc": "Official UFC CloudFront live/completed event detail: full fight card, bout order, fighters, results, methods and venue.",
+     "args": [
+      {
+       "n": "eventId",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "{LiveEventDetail:{EventId, Name, StartTime, Status, Location:{City, State, Country, Venue}, FightCard:[{FightId, FightOrder, Status, WeightClass, Fighters:[...], Result:{Method, EndingRound, EndingTime}}]}}"
+    },
+    {
+     "name": "ufc_live_fight",
+     "desc": "Official UFC CloudFront round-by-round fight statistics (strikes by target/position, takedowns, control time) for one bout.",
+     "args": [
+      {
+       "n": "fightId",
+       "t": "integer",
+       "r": true
+      }
+     ],
+     "example": "{LiveFightDetail:{FightId, EventId, Status, WeightClass, Result:{...}, Fighters:[...], RoundStats:[...]}}"
     },
     {
      "name": "ufc_rankings",
@@ -17038,6 +21218,108 @@
       }
      ],
      "example": "VERIFIED live 2026-08-27: {status: \"SUCCESS\", validSession: <bool>, rewardInfo:{validRewards, validGroupRewards, implicitGroupRewards}}.\n\nTHE ANSWER IS `status`, and on a good coupon it is the STRING \"SUCCESS\" \u2014 not a number, not an absence. A rejection uses the same envelope with a different status and a `message`.\n\nIT DOES NOT ECHO A PRICE. There are no couponRows in the reply, so this call CANN"
+    }
+   ]
+  },
+  {
+   "id": "worldrugby",
+   "name": "World Rugby",
+   "kind": "sport",
+   "tag": "sport",
+   "byo": false,
+   "proxied": false,
+   "verified": true,
+   "count": 5,
+   "tools": [
+    {
+     "name": "worldrugby_events",
+     "desc": "Paginated World Rugby tournament and competition catalogue across Men's and Women's Rugby Union and Sevens, with start/end dates, status, winning team, and rankings weight.",
+     "args": [
+      {
+       "n": "pageSize",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "page",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{pageInfo:{page, numPages, pageSize, numEntries}, content:[{id, altId, label, sport:'mru'|'wru'|'mrs'|'wrs', start:{millis, gmtOffset, label}, end:{\u2026}, abbr, winningTeam, eventStatus:{eventStatusID, eventStatusName}, seriesId, seriesAltId, rankingsWeight, metadata, impactPlayers, teamPerformances}]}"
+    },
+    {
+     "name": "worldrugby_match_summary",
+     "desc": "Full match-centre summary for a single World Rugby fixture: match metadata, both sides' team lists, scoring breakdown, disciplinary cards, officials, man of the match, and mascots.",
+     "args": [
+      {
+       "n": "matchId",
+       "t": "string",
+       "r": true
+      }
+     ],
+     "example": "{match:{matchId, matchAltId, venue, time, teams, scores, status, outcome, events, competition, rankingsWeight}, teams:[{teamList, scoring, disciplinary}, {\u2026}], officials:[\u2026], motm, mascots}"
+    },
+    {
+     "name": "worldrugby_matches",
+     "desc": "Paginated World Rugby fixtures and results across internationals, domestic leagues, and sevens, filterable by kickoff date range (startDate/endDate).",
+     "args": [
+      {
+       "n": "startDate",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "endDate",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "pageSize",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "page",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{pageInfo:{page, numPages, pageSize, numEntries}, content:[{matchId, matchAltId, description, eventPhase, eventPhaseId, venue:{id, altId, name, city, country}, time:{millis, gmtOffset, label}, attendance, teams:[home, away], scores:[homeScore, awayScore], kc, status, clock, outcome, events:[\u2026], sport, competition, weather, rankingsWeight}]}  \u2014 take content[].matchId into worldrugby_match_summary"
+    },
+    {
+     "name": "worldrugby_rankings",
+     "desc": "Official World Rugby world rankings for Men's (mru) or Women's (wru) Rugby Union \u2014 current or historical as of any YYYY-MM-DD date, with rating points and rank movement.",
+     "args": [
+      {
+       "n": "type",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "date",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{label:'Mens Rugby Union'|'Womens Rugby Union', entries:[{team:{id, altId, name, abbreviation, countryCode, annotations, metadata}, pts, pos, previousPts, previousPos}], effective:{label, millis, gmtOffset}}  \u2014 flat team.name/abbreviation here (unlike worldrugby_teams)"
+    },
+    {
+     "name": "worldrugby_teams",
+     "desc": "Paginated World Rugby team directory covering national sides, clubs, and invitational teams across Union and Sevens (id, sport code, type, country, countryCode, and naming history).",
+     "args": [
+      {
+       "n": "pageSize",
+       "t": "integer",
+       "r": false
+      },
+      {
+       "n": "page",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{pageInfo:{page, numPages, pageSize, numEntries}, content:[{id, altId, sport:'mru'|'wru'|'mrs'|'wrs', type:'National'|'Club'|'Invitational', country, countryCode, metadata, naming:[{from, until, name, abbr}]}]}  \u2014 display names live inside naming[], NOT top-level name"
     }
    ]
   },

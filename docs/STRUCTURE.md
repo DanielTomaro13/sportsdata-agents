@@ -9,7 +9,7 @@ Top level:
 | `scripts/` | build/release helpers (desktop bundle, sign, data-bundle, licence keygen, site deploy) |
 | `packaging/macos/` | the `.app` launcher, Info.plist, entitlements |
 | `docs/` | this documentation set |
-| `site/` | the marketing site source (published to the public `sportsdata-site` repo by `scripts/deploy-site.sh`) |
+| `site/` | `catalogue.json`, the site's tool list, published by `scripts/deploy-site.sh`. The pages here are old copies: the live ones are edited in the public `sportsdata-site` repo |
 | `alembic/` | DB migrations |
 | `*.md` (root) | PRICING, POST_DEV, RELEASE, README (planning history lives in `docs/history/`) |
 

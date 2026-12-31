@@ -1,3 +1,6 @@
+> **Only `catalogue.json` is published from here**, by `scripts/deploy-site.sh`. The pages in
+> this folder are old copies. The live site is edited in the public `sportsdata-site` repo.
+
 # Marketing site (M3.4)
 
 Static, framework-free (D21 allows Astro/Next; a static page ships first — drop-in

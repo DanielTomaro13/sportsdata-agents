@@ -12,8 +12,9 @@ command in .env. Run from the repo root:
     .venv/bin/python scripts/record-demo.py            # all prompts
     .venv/bin/python scripts/record-demo.py nba-finals # just one
 
-Review the diff before committing — the recording IS the public demo. Publish
-with scripts/deploy-site.sh after merge.
+Review the diff before committing. The public site keeps its own copy of this
+file, which deploy-site.sh does not touch: copy new recordings into the
+sportsdata-site repo by hand, following "The recorded demo" in its README.
 """
 
 from __future__ import annotations
